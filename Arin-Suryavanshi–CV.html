@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Arin Suryavanshi, Senior Backend Engineer. Selected work, how I work, career and stack.">
+<meta name="color-scheme" content="light dark">
+<title>Arin Suryavanshi · Senior Backend Engineer · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"]{
+    --bg:#0B0E14; --surface:#131A24; --surface-2:#1A2330;
+    --border:#2A3446; --border-strong:#3A4256;
+    --text-1:#EDEFF3; --text-2:#9AA5B5; --text-3:#7A869B;
+    --amber:#FF8A3D; --amber-soft:rgba(255,138,61,0.14);
+    --teal:#4FD1C5; --teal-soft:rgba(79,209,197,0.12);
+    --violet:#A78BFA; --violet-soft:rgba(167,139,250,0.14);
+    --blue:#5EA8FF; --blue-soft:rgba(94,168,255,0.12);
+    --nav-bg:rgba(11,14,20,0.85);
+    --glow-1:rgba(255,138,61,0.07); --glow-2:rgba(79,209,197,0.06); --glow-3:rgba(167,139,250,0.06);
+    color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#F6F7FA; --surface:#FFFFFF; --surface-2:#EEF1F6;
+    --border:#D9DFE9; --border-strong:#C2CAD8;
+    --text-1:#171C26; --text-2:#45505F; --text-3:#6B7686;
+    --amber:#C2410C; --amber-soft:rgba(194,65,12,0.10);
+    --teal:#0F766E; --teal-soft:rgba(15,118,110,0.10);
+    --violet:#6D28D9; --violet-soft:rgba(109,40,217,0.10);
+    --blue:#1D4ED8; --blue-soft:rgba(29,78,216,0.09);
+    --nav-bg:rgba(246,247,250,0.88);
+    --glow-1:rgba(194,65,12,0.07); --glow-2:rgba(15,118,110,0.07); --glow-3:rgba(109,40,217,0.06);
+    color-scheme:light;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  html{ scroll-behavior:smooth; scroll-padding-top:calc(64px + env(safe-area-inset-top,0px)); }
+  body{
+    margin:0; background:var(--bg); color:var(--text-1);
+    font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 6% -6%, var(--glow-1), transparent 70%),
+      radial-gradient(760px 460px at 98% 0%, var(--glow-3), transparent 70%),
+      radial-gradient(800px 560px at 45% 106%, var(--glow-2), transparent 72%);
+    background-attachment:fixed;
+  }
+  a{ color:var(--amber); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover{ border-bottom-color:var(--amber); }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:4px; }
+  .skip-link{ position:absolute; left:-999px; background:var(--surface-2); color:var(--text-1); padding:10px 16px; font-size:12px; z-index:100; }
+  .skip-link:focus{ left:0; }
+  .wrap{ max-width:940px; margin:0 auto; padding:0 24px 72px; }
+  section{ scroll-margin-top:80px; }
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.015em; line-height:1.14; margin:0; }
+  h2{ font-size:clamp(21px,2.5vw,26px); margin:0 0 6px; }
+  h3{ font-size:15px; margin:0 0 4px; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .site-nav{ position:sticky; top:0; z-index:50; background:var(--nav-bg); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding-top:env(safe-area-inset-top,0px); }
+  .nav-inner{ max-width:940px; margin:0 auto; padding:0 24px; height:52px; display:flex; align-items:center; gap:14px; }
+  .brand{ display:flex; align-items:center; gap:8px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13.5px; color:var(--text-1); white-space:nowrap; border-bottom:none; flex:none; }
+  .brand:hover{ border-bottom:none; }
+  .brand-dot{ width:8px; height:8px; border-radius:50%; flex:none; background:var(--amber); box-shadow:0 0 0 3px var(--amber-soft); }
+  .nav-links{ display:flex; gap:1px; margin-left:auto; align-items:center; list-style:none; padding:0; margin-top:0; margin-bottom:0; }
+  .nav-links a{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--text-2); padding:6px 8px; border-radius:7px; white-space:nowrap; border-bottom:none; }
+  .nav-links a:hover{ color:var(--text-1); background:var(--surface-2); }
+  .nav-links a[aria-current="true"]{ color:var(--amber); background:var(--amber-soft); }
+  .theme-toggle{ width:30px; height:30px; border-radius:8px; cursor:pointer; flex:none; border:1px solid var(--border); background:var(--surface-2); color:var(--text-1); display:grid; place-items:center; }
+  .theme-toggle:hover{ border-color:var(--border-strong); }
+  .theme-toggle svg{ width:14px; height:14px; }
+  .theme-toggle .icon-sun{ display:none; }
+  [data-theme="light"] .theme-toggle .icon-sun{ display:block; }
+  [data-theme="light"] .theme-toggle .icon-moon{ display:none; }
+  @media (max-width:780px){
+    .nav-inner{ gap:8px; }
+    .brand .suffix{ display:none; }
+    .nav-links{ flex:1 1 auto; min-width:0; margin-left:0; overflow-x:auto; scrollbar-width:none; }
+    .nav-links::-webkit-scrollbar{ display:none; }
+  }
+  @media (max-width:520px){ .nav-inner{ padding:0 16px; } }
+
+  .hero{ padding:56px 0 36px; border-bottom:1px solid var(--border); }
+  .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin:0 0 16px; }
+  .hero h1{ font-size:clamp(32px,5vw,46px); font-weight:600; letter-spacing:-0.03em; margin:0 0 4px; }
+  .hero .role{ display:block; font-family:'Space Grotesk',sans-serif; font-size:clamp(15px,1.9vw,18px); color:var(--amber); font-weight:500; margin:0 0 18px; }
+  .hero-sub{ color:var(--text-2); font-size:17px; line-height:1.6; max-width:64ch; margin:0 0 22px; }
+  .hero-sub strong{ color:var(--text-1); font-weight:500; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+  .btn{ display:inline-flex; align-items:center; gap:7px; padding:10px 17px; border-radius:10px; font-size:13px; font-weight:500; border:1px solid var(--border-strong); color:var(--text-1); background:var(--surface); font-family:inherit; cursor:pointer; }
+  .btn:hover{ background:var(--surface-2); border-color:var(--border-strong); }
+  .btn-primary{ background:var(--amber); border-color:var(--amber); color:#1A0C02; font-weight:600; }
+  .btn-primary:hover{ background:var(--amber); border-color:var(--amber); opacity:.9; }
+  [data-theme="light"] .btn-primary{ color:#fff; }
+  .btn .arr{ font-family:'IBM Plex Mono',monospace; }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .stat{ background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:13px 14px; }
+  .stat-num{ font-family:'Space Grotesk',sans-serif; font-size:23px; font-weight:600; display:block; line-height:1.15; letter-spacing:-0.02em; }
+  .stat-num.a{ color:var(--amber); } .stat-num.t{ color:var(--teal); } .stat-num.v{ color:var(--violet); } .stat-num.b{ color:var(--blue); }
+  .stat span:last-child{ font-size:11px; color:var(--text-3); display:block; margin-top:2px; line-height:1.35; }
+  @media (max-width:700px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:430px){ .hero{ padding:38px 0 28px; } .hero h1{ font-size:29px; } .hero-sub{ font-size:15.5px; } }
+
+  .sec{ padding:38px 0 4px; border-top:1px solid var(--border); }
+  .kicker{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.11em; text-transform:uppercase; color:var(--text-3); margin:0 0 8px; display:flex; align-items:center; gap:8px; }
+  .kicker::before{ content:""; width:18px; height:1px; background:var(--border-strong); display:block; }
+  .lead{ color:var(--text-2); font-size:14.5px; line-height:1.62; max-width:74ch; margin:6px 0 18px; }
+  .lead strong{ color:var(--text-1); font-weight:500; }
+
+  .tbl-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+  .tbl{ width:100%; border-collapse:collapse; font-size:13.6px; min-width:560px; }
+  .tbl th{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--text-3); text-transform:uppercase; letter-spacing:0.06em; text-align:left; padding:9px 14px; border-bottom:1px solid var(--border-strong); background:var(--surface-2); white-space:nowrap; }
+  .tbl td{ padding:10px 14px; border-bottom:1px solid var(--border); color:var(--text-2); vertical-align:top; }
+  .tbl tbody tr:last-child td{ border-bottom:none; }
+  .tbl tbody tr:hover td{ background:var(--surface-2); }
+  .tbl td:first-child{ color:var(--text-1); font-weight:500; }
+  .tbl td small{ display:block; color:var(--text-3); font-weight:400; font-size:12px; margin-top:2px; }
+  .tag{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:9.5px; padding:2px 7px; border-radius:5px; white-space:nowrap; margin:0 4px 4px 0; }
+  .t-a{ color:var(--amber); background:var(--amber-soft); }
+  .t-t{ color:var(--teal); background:var(--teal-soft); }
+  .t-v{ color:var(--violet); background:var(--violet-soft); }
+  .t-b{ color:var(--blue); background:var(--blue-soft); }
+  @media (max-width:700px){ .tbl{ min-width:0; font-size:12.6px; } .tbl td,.tbl th{ padding:8px 10px; } }
+
+  .callout{ margin:14px 0 0; padding:13px 16px; background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--teal); border-radius:0 10px 10px 0; font-size:13.8px; color:var(--text-2); line-height:1.6; }
+  .callout strong{ color:var(--text-1); font-weight:600; }
+
+  .cards{ display:grid; gap:10px; }
+  @media (min-width:800px){ .cards{ grid-template-columns:repeat(3,1fr); } }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px 17px; }
+  .card h3{ font-size:14px; margin:0 0 7px; }
+  .card p{ margin:0; color:var(--text-2); font-size:13.2px; line-height:1.55; }
+  .card p + p{ margin-top:7px; }
+  .card .lbl{ font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-3); display:block; margin-bottom:5px; }
+  .card .ans{ color:var(--text-1); }
+
+  .bring{ display:grid; gap:10px; }
+  .bring-item{ display:grid; grid-template-columns:34px 1fr; gap:13px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 17px; align-items:start; }
+  .bring-idx{ font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; color:var(--amber); line-height:1.35; }
+  .bring-item h4{ font-size:14px; margin:0 0 4px; }
+  .bring-item .ctx{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--violet); display:block; margin-bottom:5px; }
+  .bring-item p{ margin:0; color:var(--text-2); font-size:13.2px; line-height:1.55; }
+  .bring-item p strong{ color:var(--text-1); font-weight:500; }
+
+  .strip{ display:grid; gap:8px; }
+  @media (min-width:720px){ .strip{ grid-template-columns:repeat(3,1fr); } }
+  .strip-item{ background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:12px 15px; }
+  .strip-when{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); display:block; margin-bottom:4px; }
+  .strip-item h3{ font-size:14px; margin-bottom:2px; }
+  .strip-item p{ margin:0; font-size:13px; color:var(--text-2); line-height:1.5; }
+
+  .contact{ background:linear-gradient(160deg, var(--surface-2), var(--surface)); border:1px solid var(--border-strong); border-radius:16px; padding:26px 28px; }
+  .contact h2{ margin-bottom:9px; }
+  .contact p{ color:var(--text-2); font-size:14.5px; line-height:1.62; margin:0 0 18px; max-width:62ch; }
+  .contact p strong{ color:var(--text-1); font-weight:600; }
+  .links{ display:flex; flex-wrap:wrap; gap:10px; }
+
+  .footer{ border-top:1px solid var(--border); padding:24px 0; margin-top:42px; }
+  .footer-inner{ max-width:940px; margin:0 auto; padding:0 24px; }
+  .footer .mono{ color:var(--text-3); font-size:11px; }
+  .toast{ position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--text-1); color:var(--bg); padding:8px 16px; border-radius:8px; font-size:13px; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .toast.show{ opacity:1; }
+
+  @media print{
+    :root{ --bg:#fff; --surface:#fff; --surface-2:#F7F8FA; --text-1:#101418; --text-2:#333B47; --text-3:#5C667A; --border:#D3D9E2; --border-strong:#B6BFCD; --amber:#A73D06; --teal:#0F5F58; --violet:#5B21B6; --blue:#1D4ED8; }
+    body{ background:#fff !important; background-image:none !important; font-size:9.5pt; }
+    .site-nav,.theme-toggle,.skip-link,.toast{ display:none !important; }
+    .wrap{ max-width:none; padding:0; }
+    .tbl{ min-width:0; } .tbl-wrap{ overflow:visible; }
+    .cards,.bring,.strip{ display:block; }
+    .card,.bring-item,.strip-item{ margin-bottom:6px; break-inside:avoid; }
+    a{ color:inherit; border-bottom:none; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .toast{ transition:none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#work">Skip to content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Arin Suryavanshi&nbsp;<span class="mono suffix" style="color:var(--text-3);font-size:11px;">/ Backend Engineer</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#problems">Problems</a></li>
+      <li><a href="#how">How I work</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Portfolio · Senior Backend Engineer · New Delhi, India</p>
+    <h1>Arin Suryavanshi</h1>
+    <span class="role">Backend engineer who makes high-traffic systems faster and keeps them running</span>
+    <p class="hero-sub">
+      Eight years of Java and Spring Boot. I led a monolith-to-microservices migration that cut latency by <strong>40%</strong>,
+      built checkout and payments for <strong>1M+ users</strong>, and now help build an AI-native recruitment platform from the ground up.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">See selected work <span class="arr">→</span></a>
+      <a class="btn" href="https://linkedin.com/in/arinsuryavanshi" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr">↗</span></a>
+    </div>
+    <div class="stats" role="list" aria-label="Key figures">
+      <div class="stat" role="listitem"><b class="stat-num a">8+</b><span>years building software</span></div>
+      <div class="stat" role="listitem"><b class="stat-num t">40%</b><span>lower latency after migration</span></div>
+      <div class="stat" role="listitem"><b class="stat-num v">1M+</b><span>users on checkout and payments</span></div>
+      <div class="stat" role="listitem"><b class="stat-num b">90%+</b><span>unit test coverage</span></div>
+    </div>
+  </header>
+
+  <section class="sec" id="work">
+    <p class="kicker">Selected work</p>
+    <h2>Five projects across telecom, SaaS and recruitment</h2>
+    <p class="lead">Each one is a service I designed, built or led, and in most cases ran in production.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="width:190px;">Project</th><th>What I did</th><th style="width:150px;">Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>Monolith to microservices<small>Hutchison Drei Austria · 2023–25</small></td><td>Designed and led the move of a high-traffic monolith to distributed Spring Boot services, including API contracts, schemas, performance tuning and monitoring.</td><td><span class="tag t-a">−40% latency</span><span class="tag t-a">more scalable</span></td></tr>
+          <tr><td>Checkout and payments<small>Hutchison Drei Austria · 2023–25</small></td><td>Designed and delivered the checkout and payment capabilities, and owned them through code review and production incidents.</td><td><span class="tag t-v">1M+ users</span><span class="tag t-v">better conversion</span></td></tr>
+          <tr><td>AI-native recruitment platform<small>Workoxide · 2025–now (contract)</small></td><td>Building from architecture to deployment: REST APIs with clear service boundaries, CI/CD pipelines, and generative AI tools used across the lifecycle.</td><td><span class="tag t-t">in progress</span></td></tr>
+          <tr><td>Event-driven services and TDD<small>EPAM Systems · 2022–23</small></td><td>Built production microservices, introduced TDD with JUnit and Mockito, modernized legacy modules and added Kafka messaging.</td><td><span class="tag t-b">90%+ coverage</span><span class="tag t-b">+25% defects caught</span></td></tr>
+          <tr><td>Product build and React frontend<small>ChartRequest · 2019–22</small></td><td>Took the product from requirements to production, added Stripe subscriptions and rebuilt the frontend in React.</td><td><span class="tag t-a">+50% mobile and interaction</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>What connects them:</strong> I stay with a service after it ships. Design, code review, monitoring and incident response are all part of the job.</div>
+  </section>
+
+  <section class="sec" id="problems">
+    <p class="kicker">Problems I solved</p>
+    <h2>Three engineering problems worth talking about</h2>
+    <p class="lead">&nbsp;</p>
+    <div class="cards">
+      <div class="card">
+        <span class="lbl">Scale</span>
+        <h3>A monolith that limited speed</h3>
+        <p>A high-traffic application was slow and hard to scale.</p>
+        <p class="ans">I split it into Spring Boot microservices with clear contracts. Latency fell by 40% and each part could scale on its own.</p>
+      </div>
+      <div class="card">
+        <span class="lbl">Resilience</span>
+        <h3>Services too tightly coupled</h3>
+        <p>Direct calls between services made failures spread.</p>
+        <p class="ans">I added Apache Kafka producers and consumers with topic partitioning, so services depend on events instead of each other.</p>
+      </div>
+      <div class="card">
+        <span class="lbl">Quality</span>
+        <h3>Legacy code and late bugs</h3>
+        <p>Technical debt grew and defects were found too late.</p>
+        <p class="ans">I modernized modules on Spring Boot (+35% maintainability) and brought in TDD, catching 25% more defects during development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <p class="kicker">How I work</p>
+    <h2>Three habits that show up in every role</h2>
+    <p class="lead">&nbsp;</p>
+    <div class="bring">
+      <div class="bring-item"><span class="bring-idx">01</span><div><h4>I own what I build</h4><span class="ctx">Hutchison Drei Austria</span><p>From system design and schemas to <strong>monitoring and production incidents</strong>, I stay accountable for a service after release.</p></div></div>
+      <div class="bring-item"><span class="bring-idx">02</span><div><h4>I test first</h4><span class="ctx">EPAM Systems</span><p>TDD with JUnit and Mockito and <strong>90%+ coverage</strong> catch problems while they are still cheap to fix.</p></div></div>
+      <div class="bring-item"><span class="bring-idx">03</span><div><h4>I explain trade-offs</h4><span class="ctx">Stakeholders and Product</span><p>I turn business requirements into technical specs, which <strong>sped up development cycles by 20%</strong>, and advise on options in plain terms.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="career">
+    <p class="kicker">Career</p>
+    <h2>Roles since 2018</h2>
+    <p class="lead">B.Tech in Computer Science and Engineering, GLA University (2012–2016). English advanced, Hindi native.</p>
+    <div class="strip">
+      <div class="strip-item"><span class="strip-when">Oct 2025 – now</span><h3>Senior Software Engineer (contract)</h3><p>Workoxide</p></div>
+      <div class="strip-item"><span class="strip-when">May 2023 – Jul 2025</span><h3>Backend Developer</h3><p>Hutchison Drei Austria GmbH, Vienna</p></div>
+      <div class="strip-item"><span class="strip-when">Mar 2022 – Feb 2023</span><h3>Software Engineer</h3><p>EPAM Systems, remote</p></div>
+      <div class="strip-item"><span class="strip-when">Jun 2019 – Mar 2022</span><h3>Software Developer</h3><p>ChartRequest, Gurgaon</p></div>
+      <div class="strip-item"><span class="strip-when">Apr 2018 – May 2019</span><h3>Freelance Software Developer</h3><p>E-commerce sites for small businesses</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <p class="kicker">Stack</p>
+    <h2>Tools I use</h2>
+    <p class="lead">&nbsp;</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="width:170px;">Area</th><th>Tools</th></tr></thead>
+        <tbody>
+          <tr><td>Languages</td><td><span class="tag t-a">Java 8+</span><span class="tag t-a">JavaScript</span><span class="tag t-a">TypeScript</span><span class="tag t-a">SQL</span></td></tr>
+          <tr><td>Frameworks</td><td><span class="tag t-v">Spring Boot</span><span class="tag t-v">Spring Security</span><span class="tag t-v">Spring Cloud</span><span class="tag t-v">Hibernate / JPA</span><span class="tag t-v">React</span></td></tr>
+          <tr><td>Architecture</td><td><span class="tag t-t">Microservices</span><span class="tag t-t">Distributed systems</span><span class="tag t-t">Event-driven</span><span class="tag t-t">REST</span><span class="tag t-t">GraphQL</span><span class="tag t-t">Design patterns</span></td></tr>
+          <tr><td>Data and messaging</td><td><span class="tag t-b">Kafka</span><span class="tag t-b">Redis</span><span class="tag t-b">PostgreSQL</span><span class="tag t-b">Oracle</span></td></tr>
+          <tr><td>Cloud and delivery</td><td><span class="tag t-a">AWS (EC2, S3, RDS, SQS)</span><span class="tag t-a">Docker</span><span class="tag t-a">Kubernetes</span><span class="tag t-a">CI/CD</span><span class="tag t-a">Maven</span><span class="tag t-a">Git</span><span class="tag t-a">Bamboo</span></td></tr>
+          <tr><td>Quality</td><td><span class="tag t-v">JUnit 5</span><span class="tag t-v">Mockito</span><span class="tag t-v">TDD</span><span class="tag t-v">Grafana</span><span class="tag t-v">Agile / Scrum</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="contact">
+      <h2>Let’s talk</h2>
+      <p>I’m open to <strong>senior backend roles and contract work</strong>. Send a note and I’ll happily walk through any project above, including what I would do differently a second time.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:arins.inc@gmail.com">Email <span class="arr">↗</span></a>
+        <button class="btn" id="copy" type="button">Copy email</button>
+        <a class="btn" href="https://linkedin.com/in/arinsuryavanshi" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr">↗</span></a>
+        <a class="btn" href="tel:+918447086690">+91 8447086690</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="footer"><div class="footer-inner"><span class="mono">Arin Suryavanshi · Senior Backend Engineer · December 2026</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var root=document.documentElement, saved=null;
+  try{ saved=localStorage.getItem('arin-portfolio-theme'); }catch(e){}
+  if(!saved && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) saved='dark';
+  if(saved) root.setAttribute('data-theme',saved);
+  document.getElementById('theme-toggle').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('arin-portfolio-theme',next); }catch(e){}
+  });
+
+  var toast=document.getElementById('toast');
+  document.getElementById('copy').addEventListener('click',function(){
+    var msg='Email copied';
+    var done=function(){ toast.textContent=msg; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},1800); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText('arins.inc@gmail.com').then(done,function(){ msg='arins.inc@gmail.com'; done(); });
+    }else{ msg='arins.inc@gmail.com'; done(); }
+  });
+
+  var links=document.querySelectorAll('.nav-links a');
+  var sections=Array.prototype.map.call(links,function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var ticking=false;
+  function update(){
+    var pos=window.scrollY+120,current=null;
+    sections.forEach(function(s){ if(s&&s.offsetTop<=pos) current=s.id; });
+    links.forEach(function(a){
+      if(a.getAttribute('href').slice(1)===current) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update);} },{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
+</body>
+</html>
