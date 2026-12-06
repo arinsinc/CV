@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Arin Suryavanshi, Senior Software Engineer. What I built at WorkOxide and what I would build at Skillbourg.">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light dark">
 <title>Arin Suryavanshi, Senior Software Engineer · Skillbourg</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -401,12 +401,12 @@
 (function(){
   var root = document.documentElement;
   var saved = null;
-  try { saved = localStorage.getItem('arin-pitch-theme'); } catch(e){}
+  try { saved = localStorage.getItem('arin-pitch-theme-v2'); } catch(e){}
   if (saved) root.setAttribute('data-theme', saved);
   document.getElementById('theme-toggle').addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('arin-pitch-theme', next); } catch(e){}
+    try { localStorage.setItem('arin-pitch-theme-v2', next); } catch(e){}
   });
 
   var links = document.querySelectorAll('.nav-links a');
