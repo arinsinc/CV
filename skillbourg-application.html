@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arin Suryavanshi, Senior Software Engineer. The products I built at WorkOxide, and what I would build at Skillbourg.">
+<meta name="color-scheme" content="dark light">
+<title>Arin Suryavanshi, Senior Software Engineer · What I'd build at Skillbourg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"]{
+    --bg:#0B0E14;
+    --surface:#131A24;
+    --surface-2:#1A2330;
+    --surface-3:#0F141C;
+    --border:#2A3446;
+    --border-strong:#3A4256;
+    --text-1:#EDEFF3;
+    --text-2:#9AA5B5;
+    --text-3:#5C667A;
+    --amber:#FF8A3D;
+    --amber-soft:rgba(255,138,61,0.14);
+    --teal:#4FD1C5;
+    --teal-soft:rgba(79,209,197,0.12);
+    --violet:#A78BFA;
+    --violet-soft:rgba(167,139,250,0.14);
+    --blue:#5EA8FF;
+    --blue-soft:rgba(94,168,255,0.12);
+    --green:#5FDB8F;
+    --green-soft:rgba(95,219,143,0.12);
+    --shadow:0 18px 40px -22px rgba(0,0,0,0.7);
+    --nav-bg:rgba(11,14,20,0.82);
+    --glow-1:rgba(255,138,61,0.07);
+    --glow-2:rgba(79,209,197,0.06);
+    --glow-3:rgba(167,139,250,0.06);
+  }
+  [data-theme="light"]{
+    --bg:#F6F7FA;
+    --surface:#FFFFFF;
+    --surface-2:#EEF1F6;
+    --surface-3:#E7EBF2;
+    --border:#D9DFE9;
+    --border-strong:#C2CAD8;
+    --text-1:#171C26;
+    --text-2:#45505F;
+    --text-3:#6B7686;
+    --amber:#C2410C;
+    --amber-soft:rgba(194,65,12,0.10);
+    --teal:#0F766E;
+    --teal-soft:rgba(15,118,110,0.10);
+    --violet:#6D28D9;
+    --violet-soft:rgba(109,40,217,0.10);
+    --blue:#1D4ED8;
+    --blue-soft:rgba(29,78,216,0.09);
+    --green:#15803D;
+    --green-soft:rgba(21,128,61,0.09);
+    --shadow:0 18px 40px -26px rgba(23,28,38,0.32);
+    --nav-bg:rgba(246,247,250,0.86);
+    --glow-1:rgba(194,65,12,0.07);
+    --glow-2:rgba(15,118,110,0.07);
+    --glow-3:rgba(109,40,217,0.06);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text-1);
+    font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 520px at 6% -6%, var(--glow-1), transparent 70%),
+      radial-gradient(800px 480px at 98% 0%, var(--glow-3), transparent 70%),
+      radial-gradient(900px 620px at 40% 105%, var(--glow-2), transparent 72%);
+    background-attachment:fixed;
+  }
+  a{ color:var(--amber); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover{ border-bottom-color:var(--amber); }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:4px; }
+  .skip-link{
+    position:absolute; left:-999px; top:0; z-index:100; background:var(--surface-2);
+    color:var(--text-1); padding:10px 16px; border-radius:0 0 8px 0;
+    font-family:'IBM Plex Mono',monospace; font-size:12px;
+  }
+  .skip-link:focus{ left:0; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px 88px; }
+  section{ scroll-margin-top:86px; }
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.015em; line-height:1.14; margin:0; }
+  h2{ font-size:clamp(24px,2.9vw,32px); margin:0 0 10px; }
+  h3{ font-size:16.5px; margin:0 0 8px; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  /* NAV */
+  .site-nav{
+    position:sticky; top:0; z-index:50; background:var(--nav-bg);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{ max-width:1080px; margin:0 auto; padding:0 24px; height:58px; display:flex; align-items:center; gap:16px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--text-1); white-space:nowrap; border-bottom:none; flex:none; }
+  .brand:hover{ border-bottom:none; }
+  .brand-dot{ width:9px; height:9px; border-radius:50%; flex:none; background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft); animation:pulse 3s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 3px var(--amber-soft);} 50%{ box-shadow:0 0 0 7px rgba(255,138,61,0.05);} }
+  .nav-links{ display:flex; gap:2px; margin-left:auto; align-items:center; list-style:none; padding:0; }
+  .nav-links a{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-2); padding:7px 9px; border-radius:8px; white-space:nowrap; border-bottom:none; }
+  .nav-links a:hover{ color:var(--text-1); background:var(--surface-2); border-bottom:none; }
+  .nav-links a[aria-current="true"]{ color:var(--amber); background:var(--amber-soft); }
+  .theme-toggle{
+    width:32px; height:32px; border-radius:9px; cursor:pointer; flex:none;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-1);
+    display:grid; place-items:center;
+  }
+  .theme-toggle:hover{ border-color:var(--border-strong); }
+  .theme-toggle svg{ width:15px; height:15px; }
+  .theme-toggle .icon-sun{ display:none; }
+  [data-theme="light"] .theme-toggle .icon-sun{ display:block; }
+  [data-theme="light"] .theme-toggle .icon-moon{ display:none; }
+  @media (max-width:960px){
+    .nav-inner{ gap:9px; }
+    .brand .suffix{ display:none; }
+    .nav-links{ flex:1 1 auto; min-width:0; margin-left:0; overflow-x:auto; scrollbar-width:none; }
+    .nav-links::-webkit-scrollbar{ display:none; }
+  }
+  @media (max-width:560px){
+    .nav-inner{ padding:0 16px; }
+    .brand{ font-size:13px; }
+  }
+
+  /* HERO */
+  .hero{ padding:68px 0 44px; border-bottom:1px solid var(--border); }
+  .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.11em; text-transform:uppercase; color:var(--text-3); margin:0 0 20px; }
+  .hero h1{ font-size:clamp(34px,5.6vw,56px); font-weight:600; margin:0 0 6px; letter-spacing:-0.03em; }
+  .hero .role{ font-family:'Space Grotesk',sans-serif; font-size:clamp(17px,2.1vw,21px); color:var(--amber); font-weight:500; margin:0 0 22px; display:block; }
+  .hero-sub{ color:var(--text-2); font-size:17.5px; line-height:1.64; max-width:70ch; margin:0 0 26px; }
+  .hero-sub strong{ color:var(--text-1); font-weight:500; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:11px; align-items:center; margin-bottom:34px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:11px;
+    font-size:13.5px; font-weight:500; border:1px solid var(--border-strong); color:var(--text-1);
+    background:var(--surface);
+  }
+  .btn:hover{ background:var(--surface-2); }
+  .btn-primary{ background:var(--amber); border-color:var(--amber); color:#1A0C02; font-weight:600; }
+  .btn-primary:hover{ opacity:.9; }
+  [data-theme="light"] .btn-primary{ color:#fff; }
+  .btn .arr{ font-family:'IBM Plex Mono',monospace; }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:11px; }
+  .stat{ background:var(--surface); border:1px solid var(--border); border-radius:13px; padding:15px 16px; box-shadow:var(--shadow); }
+  .stat-num{ font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:600; display:block; line-height:1.15; letter-spacing:-0.02em; }
+  .stat-num.a{ color:var(--amber); } .stat-num.t{ color:var(--teal); } .stat-num.v{ color:var(--violet); } .stat-num.b{ color:var(--blue); }
+  .stat span:last-child{ font-size:11.5px; color:var(--text-3); display:block; margin-top:2px; line-height:1.4; }
+  @media (max-width:760px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:440px){ .hero{ padding:44px 0 32px; } .hero h1{ font-size:30px; } .hero-sub{ font-size:15.5px; } }
+
+  /* SECTIONS */
+  .sec{ padding:50px 0 6px; border-top:1px solid var(--border); }
+  .sec:first-of-type{ border-top:none; }
+  .kicker{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.11em; text-transform:uppercase; color:var(--text-3); margin:0 0 10px; display:flex; align-items:center; gap:9px; }
+  .kicker::before{ content:""; width:22px; height:1px; background:var(--border-strong); display:block; }
+  .lead{ color:var(--text-2); font-size:15.5px; line-height:1.7; max-width:80ch; margin:10px 0 24px; }
+  .lead strong{ color:var(--text-1); font-weight:500; }
+
+  /* FEATURE AREA CARDS */
+  .areas{ display:grid; gap:12px; }
+  @media (min-width:860px){ .areas{ grid-template-columns:1fr 1fr; } }
+  .area{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:18px 20px; box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .area-top{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:4px; }
+  .area h3{ margin:0; font-size:16px; }
+  .area-count{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--text-3); white-space:nowrap; letter-spacing:0.04em; }
+  .area-purpose{ color:var(--text-3); font-size:12.5px; font-style:italic; margin:0 0 12px; line-height:1.5; }
+  .feat{ list-style:none; margin:0; padding:0; }
+  .feat li{
+    position:relative; padding-left:17px; margin-bottom:7px;
+    font-size:13.4px; line-height:1.55; color:var(--text-2);
+  }
+  .feat li:last-child{ margin-bottom:0; }
+  .feat li::before{
+    content:""; position:absolute; left:0; top:8px; width:5px; height:5px;
+    border-radius:50%; background:var(--border-strong);
+  }
+  .feat li b{ color:var(--text-1); font-weight:500; }
+  .area.a .feat li::before{ background:var(--amber); }
+  .area.t .feat li::before{ background:var(--teal); }
+  .area.v .feat li::before{ background:var(--violet); }
+  .area.b .feat li::before{ background:var(--blue); }
+  .area.g .feat li::before{ background:var(--green); }
+
+  /* PROBLEM / SOLUTION */
+  .case{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:20px 22px; box-shadow:var(--shadow); margin-bottom:12px;
+    display:grid; gap:14px;
+  }
+  @media (min-width:820px){ .case{ grid-template-columns:1fr 1.15fr; gap:22px; } }
+  .case-label{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.09em; text-transform:uppercase; margin:0 0 6px; }
+  .case-label.prob{ color:var(--text-3); }
+  .case-label.did{ color:var(--teal); }
+  .case h3{ font-size:16px; margin:0 0 8px; }
+  .case p{ margin:0; color:var(--text-2); font-size:13.8px; line-height:1.6; }
+  .case p strong{ color:var(--text-1); font-weight:500; }
+  .case .did-col p + p{ margin-top:8px; }
+
+  /* BRING */
+  .bring{ display:grid; gap:12px; }
+  .bring-item{
+    display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:start;
+    background:var(--surface); border:1px solid var(--border); border-radius:13px;
+    padding:17px 20px; box-shadow:var(--shadow);
+  }
+  .bring-idx{ font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600; color:var(--amber); line-height:1.2; }
+  .bring-item h4{ font-size:15.5px; margin:0 0 5px; }
+  .bring-item .ctx{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--violet); display:block; margin-bottom:8px; letter-spacing:0.02em; }
+  .bring-item p{ margin:0; color:var(--text-2); font-size:13.8px; line-height:1.6; }
+  .bring-item p strong{ color:var(--text-1); font-weight:500; }
+
+  /* PLAN */
+  .plan{ display:grid; gap:12px; }
+  @media (min-width:800px){ .plan{ grid-template-columns:repeat(3,1fr); } }
+  .plan-card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 19px; box-shadow:var(--shadow); position:relative; }
+  .plan-card::before{ content:""; position:absolute; top:0; left:19px; right:19px; height:2px; border-radius:2px; }
+  .plan-card.p1::before{ background:var(--amber); } .plan-card.p2::before{ background:var(--teal); } .plan-card.p3::before{ background:var(--violet); }
+  .plan-when{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.09em; text-transform:uppercase; margin:6px 0 10px; }
+  .p1 .plan-when{ color:var(--amber); } .p2 .plan-when{ color:var(--teal); } .p3 .plan-when{ color:var(--violet); }
+  .plan-card h4{ font-size:14.5px; margin:0 0 10px; }
+  .plan-card ul{ margin:0; padding-left:17px; }
+  .plan-card li{ color:var(--text-2); font-size:13.3px; line-height:1.55; margin-bottom:7px; }
+  .plan-card li:last-child{ margin-bottom:0; }
+
+  /* CALLOUT */
+  .callout{ display:flex; gap:13px; margin:22px 0; padding:15px 18px; background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--amber); border-radius:0 12px 12px 0; }
+  .callout.teal{ border-left-color:var(--teal); }
+  .callout-body{ font-size:13.8px; color:var(--text-2); line-height:1.62; }
+  .callout-body strong{ color:var(--text-1); font-weight:600; }
+  .callout-body p{ margin:0; }
+
+  /* TABLE */
+  .tbl-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:13px; background:var(--surface); box-shadow:var(--shadow); }
+  .tbl{ width:100%; border-collapse:collapse; font-size:13.4px; min-width:520px; }
+  .tbl th{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-3); text-transform:uppercase; letter-spacing:0.06em; text-align:left; padding:11px 14px; border-bottom:1px solid var(--border-strong); background:var(--surface-2); white-space:nowrap; }
+  .tbl td{ padding:11px 14px; border-bottom:1px solid var(--border); color:var(--text-2); vertical-align:top; }
+  .tbl tbody tr:last-child td{ border-bottom:none; }
+  .tbl tbody tr:hover td{ background:var(--surface-2); }
+  .tbl td:first-child{ color:var(--text-1); font-weight:500; }
+  @media (max-width:760px){
+    .tbl{ min-width:0; font-size:12.6px; }
+    .tbl td, .tbl th{ padding:9px 10px; }
+  }
+
+  /* CONTACT */
+  .contact{ background:linear-gradient(160deg, var(--surface-2), var(--surface)); border:1px solid var(--border-strong); border-radius:18px; padding:32px 34px; box-shadow:var(--shadow); }
+  .contact h2{ margin-bottom:12px; }
+  .contact p{ color:var(--text-2); font-size:15.5px; line-height:1.68; margin:0 0 22px; max-width:68ch; }
+  .contact p strong{ color:var(--text-1); font-weight:600; }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:11px; }
+  .note{ margin-top:26px; padding-top:18px; border-top:1px dashed var(--border); font-size:12px; color:var(--text-3); line-height:1.6; max-width:80ch; }
+
+  .footer{ border-top:1px solid var(--border); padding:30px 0 26px; margin-top:54px; }
+  .footer-inner{ max-width:1080px; margin:0 auto; padding:0 24px; }
+  .footer .mono{ color:var(--text-3); font-size:11.5px; display:block; }
+
+  @media print{
+    :root{ --bg:#fff; --surface:#fff; --surface-2:#F7F8FA; --surface-3:#EEF0F4;
+           --text-1:#101418; --text-2:#333B47; --text-3:#5C667A;
+           --border:#D3D9E2; --border-strong:#B6BFCD; --shadow:none;
+           --amber:#A73D06; --teal:#0F5F58; --violet:#5B21B6; }
+    body{ background:#fff !important; background-image:none !important; font-size:10.5pt; }
+    .site-nav,.theme-toggle,.skip-link{ display:none !important; }
+    .wrap{ max-width:none; padding:0; }
+    .hero{ padding:0 0 16px; }
+    .sec{ padding:16px 0 4px; }
+    .tbl{ min-width:0; font-size:9pt; }
+    .tbl-wrap{ overflow:visible; box-shadow:none; }
+    .tbl tr, .area, .case, .bring-item, .plan-card{ break-inside:avoid; }
+    .stat,.area,.case,.bring-item,.plan-card,.contact{ box-shadow:none; }
+    .areas{ display:block; }
+    .area{ margin-bottom:8px; }
+    .stat-num{ font-size:19pt; }
+    a{ color:inherit; border-bottom:none; }
+    h1{ font-size:23pt; } h2{ font-size:15pt; }
+    .footer{ margin-top:18px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip to content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      Arin Suryavanshi&nbsp;<span class="mono suffix" style="color:var(--text-3);font-size:11.5px;">/ Senior Software Engineer</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#built">What I built</a></li>
+      <li><a href="#solved">Problems solved</a></li>
+      <li><a href="#bring">For Skillbourg</a></li>
+      <li><a href="#learn">What I'd learn</a></li>
+      <li><a href="#plan">30/60/90</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Application · Senior Software Engineer · Skillbourg</p>
+    <h1>Arin Suryavanshi</h1>
+    <span class="role">Senior Software Engineer who has taken a hiring platform from nothing to production</span>
+    <p class="hero-sub">
+      I built WorkOxide end to end: <strong>39 product modules and 28 AI features</strong>, including eleven assistants that carry
+      on working while the recruiter is asleep. This page is a tour of what the product actually does for the people using it,
+      and what I would build next if I joined you.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#bring">What I'd build at Skillbourg <span class="arr">→</span></a>
+      <a class="btn" href="#built">See the product</a>
+      <a class="btn" href="https://linkedin.com/in/arinsuryavanshi" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr">↗</span></a>
+    </div>
+
+    <div class="stats" role="list" aria-label="Key figures">
+      <div class="stat" role="listitem"><b class="stat-num a">39</b><span>product modules, built and shipped</span></div>
+      <div class="stat" role="listitem"><b class="stat-num t">28</b><span>AI features live in production</span></div>
+      <div class="stat" role="listitem"><b class="stat-num v">11</b><span>assistants that work unsupervised</span></div>
+      <div class="stat" role="listitem"><b class="stat-num b">1 → prod</b><span>idea to working product, solo</span></div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="sec-head">
+      <p class="kicker">About</p>
+      <h2>I built the whole product, so I know what each piece is for</h2>
+    </div>
+    <p class="lead">
+      Founding and building WorkOxide alone meant there was no part I could skip and no part I could hand to someone else as their
+      problem. I designed the workflows recruiters live in every day, decided what the AI should never be allowed to do on its own,
+      and shipped it. <strong>That breadth is what I would bring to a team where I can go deeper on fewer things.</strong>
+    </p>
+    <div class="areas">
+      <div class="area a">
+        <div class="area-top"><h3>What I do best</h3></div>
+        <p class="area-purpose">Turning an ambiguous workflow into a product people use every day.</p>
+        <ul class="feat">
+          <li><b>Ship end to end</b>. From the first sketch of a workflow to a working screen someone depends on.</li>
+          <li><b>Design the AI's boundaries</b>. Decide what proposes, what acts, and what always waits for a human.</li>
+          <li><b>Turn regulation into product</b>. GDPR and the EU AI Act built as screens people actually use.</li>
+          <li><b>Run what I build</b>. Release, monitoring, alerts and the 3am page are all mine.</li>
+        </ul>
+      </div>
+      <div class="area t">
+        <div class="area-top"><h3>What that means for a team</h3></div>
+        <p class="area-purpose">Fewer handoffs, fewer things falling between people.</p>
+        <ul class="feat">
+          <li><b>Product judgement</b>. I have watched features get used and get ignored, and I know the difference.</li>
+          <li><b>Comfortable with ambiguity</b>. Nobody gave me a spec; I had to work out what was worth building.</li>
+          <li><b>Opinionated where it counts</b>. Especially on fairness and auditability in hiring AI.</li>
+          <li><b>Genuinely excited to be one of many</b>. I want colleagues to argue with, not a solo roadmap.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I BUILT -->
+  <section class="sec" id="built">
+    <div class="sec-head">
+      <p class="kicker">What I built</p>
+      <h2>The product, area by area</h2>
+      <p class="lead">
+        A complete recruiting platform for European agencies: the work recruiters do, the money the agency earns, the AI that
+        takes the tedious parts, and the compliance a European buyer needs before they can sign.
+      </p>
+    </div>
+
+    <div class="areas">
+      <div class="area a">
+        <div class="area-top"><h3>Hiring pipeline</h3><span class="area-count">the core ATS</span></div>
+        <p class="area-purpose">Everything a recruiter touches between a new candidate and a signed offer.</p>
+        <ul class="feat">
+          <li><b>Candidate profiles</b>. Skills, work history, education, certifications, tags and custom fields.</li>
+          <li><b>Resume parsing</b>. Upload a CV and the profile fills itself in.</li>
+          <li><b>Jobs and pipelines</b>. Custom stages, drag-and-drop, salary ranges, remote and hybrid options.</li>
+          <li><b>Interviews</b>. Multiple rounds, scheduling, scorecards from both sides, clear outcomes.</li>
+          <li><b>Offers</b>. Negotiation, counter-offers, expiry tracking, status workflow.</li>
+          <li><b>Everyday tools</b>. Tasks and reminders, notes, activity timeline, duplicate detection.</li>
+        </ul>
+      </div>
+
+      <div class="area b">
+        <div class="area-top"><h3>Running an agency's business</h3><span class="area-count">revenue</span></div>
+        <p class="area-purpose">The part general-purpose tools leave agencies to track in a spreadsheet.</p>
+        <ul class="feat">
+          <li><b>Client management</b>. Companies, multiple contacts, billing details, industry.</li>
+          <li><b>Submissions</b>. Present a candidate to a client with notes, and capture their feedback.</li>
+          <li><b>Placements</b>. Fees, commission splits, invoice status, guarantee periods.</li>
+          <li><b>Replacements</b>. Track a placement that falls over and the one that follows it.</li>
+          <li><b>Revenue reporting</b>. What each client, recruiter and placement actually earned.</li>
+          <li><b>Billing</b>. Cards and SEPA Direct Debit, invoices, and a self-serve billing portal for European buyers.</li>
+        </ul>
+      </div>
+
+      <div class="area v">
+        <div class="area-top"><h3>AI that does the work</h3><span class="area-count">13 features</span></div>
+        <p class="area-purpose">On-demand help, available the moment a recruiter needs it.</p>
+        <ul class="feat">
+          <li><b>Candidate-to-job matching</b>. A score with a written reason, not just a number.</li>
+          <li><b>Job suggestions</b> for a candidate, and candidates for a job.</li>
+          <li><b>Skill-gap analysis</b>. What a candidate is missing for that specific role.</li>
+          <li><b>Job descriptions</b>. Drafted from a few notes, then edited by you.</li>
+          <li><b>Outreach emails</b>. Written in context, ready to send.</li>
+          <li><b>Interview questions</b>. Generated for the role and the seniority.</li>
+          <li><b>Market salary insight</b>. What a role is paying right now.</li>
+          <li><b>Semantic search</b>. Find candidates by meaning, not just keywords.</li>
+          <li><b>In-app copilot</b>. Ask the product a question about your own pipeline.</li>
+        </ul>
+      </div>
+
+      <div class="area t">
+        <div class="area-top"><h3>AI that works on its own</h3><span class="area-count">11 assistants</span></div>
+        <p class="area-purpose">The product does the follow-up nobody has time to do.</p>
+        <ul class="feat">
+          <li><b>Pipeline health</b>. Flags the deals quietly going cold, every morning.</li>
+          <li><b>Next-best-action</b>. Tells each recruiter what to do today and why.</li>
+          <li><b>Follow-up scheduler</b>. Creates the task when an email goes unanswered.</li>
+          <li><b>Profile intelligence</b>. Writes the candidate summary you would have written.</li>
+          <li><b>Sourcing briefs</b>. Turns a job description into a search strategy.</li>
+          <li><b>Client reports</b>. A weekly update an agency can send without writing it.</li>
+          <li><b>Salary benchmarking</b>. A weekly read on the market.</li>
+          <li><b>Placement prediction</b>. Which candidates are realistically going to close.</li>
+          <li><b>Re-engagement and nurture</b>. Keeps good candidates warm, with consent checked first.</li>
+          <li><b>Talent-pool curation</b>. Keeps the pool alive instead of letting it rot.</li>
+        </ul>
+      </div>
+
+      <div class="area g">
+        <div class="area-top"><h3>Compliance a European buyer can sign off</h3><span class="area-count">GDPR + AI Act</span></div>
+        <p class="area-purpose">Not a policy PDF. Real screens with real workflows behind them.</p>
+        <ul class="feat">
+          <li><b>Consent management</b>. Versioned, with re-consent campaigns and withdrawal.</li>
+          <li><b>Data subject requests</b>. Export and erasure, with the 30-day clock tracked.</li>
+          <li><b>Retention policies</b>. Expired data anonymised or deleted automatically.</li>
+          <li><b>Records of processing</b>. The Article 30 register, kept inside the product.</li>
+          <li><b>Breach workflow</b>. Tracks the 72-hour deadline and notifies the people affected.</li>
+          <li><b>AI decision log</b>. Every AI decision recorded, with whether a human reviewed it.</li>
+          <li><b>Override and contest</b>. A recruiter can overrule the AI, and a candidate can challenge it.</li>
+          <li><b>Bias tracking</b>. Measured monthly rather than asserted in a brochure.</li>
+        </ul>
+      </div>
+
+      <div class="area v">
+        <div class="area-top"><h3>Portals and a public job board</h3><span class="area-count">client + candidate</span></div>
+        <p class="area-purpose">The two people an agency is always chasing, served directly.</p>
+        <ul class="feat">
+          <li><b>Client portal</b>. See candidates, approve or reject, leave feedback, book interviews, read reports.</li>
+          <li><b>No-login review links</b>. Secure, expiring links so a client can review straight from an email.</li>
+          <li><b>Candidate portal</b>. Self-service profile, application status, notifications, data requests.</li>
+          <li><b>Public job board</b>. White-labelled with the agency's own branding and colours.</li>
+        </ul>
+      </div>
+
+      <div class="area b">
+        <div class="area-top"><h3>Fits the tools they already use</h3><span class="area-count">integrations</span></div>
+        <p class="area-purpose">A recruiting tool that ignores the calendar is a recruiting tool nobody adopts.</p>
+        <ul class="feat">
+          <li><b>Email</b>. Templates, sequences, tracking, and Gmail and Outlook sync.</li>
+          <li><b>Calendar</b>. Google and Outlook synchronisation for interviews.</li>
+          <li><b>Video</b>. Zoom, Teams and Meet for the interview itself.</li>
+          <li><b>E-signature and background checks</b>. The last steps of a hire, inside the product.</li>
+          <li><b>Open API</b>. Keys, webhooks, rate limits and documented endpoints.</li>
+        </ul>
+      </div>
+
+      <div class="area a">
+        <div class="area-top"><h3>Built to be trusted with data</h3><span class="area-count">security &amp; operations</span></div>
+        <p class="area-purpose">The unglamorous work that decides whether a procurement team signs.</p>
+        <ul class="feat">
+          <li><b>Access control</b>. Single sign-on, granular roles, two-factor authentication.</li>
+          <li><b>Audit logs</b>. Who changed what, kept and exportable.</li>
+          <li><b>Data residency</b>. Hosted in Germany and Finland.</li>
+          <li><b>Monitoring</b>. Live dashboards and alerts, so problems are known before customers report them.</li>
+          <li><b>Deployment</b>. Automated testing, staged releases and rollback, so shipping stays boring.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS SOLVED -->
+  <section class="sec" id="solved">
+    <div class="sec-head">
+      <p class="kicker">Problems I solved</p>
+      <h2>Five things that were harder than they looked</h2>
+      <p class="lead">
+        Features are easy to list. These are the product problems underneath them, and what the answer actually turned out to be.
+      </p>
+    </div>
+
+    <article class="case">
+      <div>
+        <p class="case-label prob">The problem</p>
+        <h3>Recruiters will not maintain a CRM</h3>
+        <p>Every recruitment tool dies the same way: the data goes stale because nobody has time to update it after a call. The records rot, the reports become fiction, and the team drifts back to spreadsheets.</p>
+      </div>
+      <div class="did-col">
+        <p class="case-label did">What I shipped</p>
+        <p>Rather than asking people to keep data clean, I made the product keep it clean. Profile summaries write themselves. Follow-up tasks appear when an email goes unanswered. A morning digest says which deals are going cold. <strong>The recruiter's job became approving, not typing.</strong></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div>
+        <p class="case-label prob">The problem</p>
+        <h3>Nobody trusts a score with no explanation</h3>
+        <p>An AI that ranks candidates and just says "87%" is a black box. Recruiters will not stake their judgement on it, and candidates have every right to be suspicious of it.</p>
+      </div>
+      <div class="did-col">
+        <p class="case-label did">What I shipped</p>
+        <p>Every match comes with a written reason a human can argue with. Every AI decision is logged and visible. A recruiter can override it, and a candidate can contest it and ask for a person to look again. <strong>Trust came from making the AI contestable, not from making it sound confident.</strong></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div>
+        <p class="case-label prob">The problem</p>
+        <h3>Compliance was the reason deals stalled</h3>
+        <p>European agencies want AI, but their buyers ask questions the vendors cannot answer: where is the data, who processes it, what happens when someone asks to be deleted, what is your retention policy.</p>
+      </div>
+      <div class="did-col">
+        <p class="case-label did">What I shipped</p>
+        <p>I put the answers inside the product instead of inside a sales deck: consent, data subject requests, retention that actually runs, a processing register, breach tracking, and a record of every AI decision. <strong>Compliance became something a customer could operate, not a document we emailed them.</strong></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div>
+        <p class="case-label prob">The problem</p>
+        <h3>Agencies lose money in the gaps</h3>
+        <p>Commission splits get calculated wrong, a guarantee period expires unnoticed, a replacement is never recorded, and an invoice sits unpaid. Small omissions that quietly cost real fees.</p>
+      </div>
+      <div class="did-col">
+        <p class="case-label did">What I shipped</p>
+        <p>A placement is a record with everything attached to it: the fee, the splits, the guarantee window, the invoice and any replacement. Reporting reconciles against what was actually earned. <strong>The money stopped living in a spreadsheet beside the product.</strong></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div>
+        <p class="case-label prob">The problem</p>
+        <h3>AI has to survive a bad day at the provider</h3>
+        <p>If an AI feature throws an error and takes the page down with it, users conclude the whole product is fragile, and they are right to.</p>
+      </div>
+      <div class="did-col">
+        <p class="case-label did">What I shipped</p>
+        <p>Every AI feature degrades instead of failing: if the model is unavailable the screen still works and says what is missing. Nothing important happens without a person approving it, so a wrong answer is never silently acted on. <strong>AI is a feature of the product, not a single point of failure for it.</strong></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- BRING TO SKILLBOURG -->
+  <section class="sec" id="bring">
+    <div class="sec-head">
+      <p class="kicker">For Skillbourg</p>
+      <h2>What I would build with you</h2>
+    </div>
+
+    <div class="bring">
+      <div class="bring-item">
+        <span class="bring-idx">01</span>
+        <div>
+          <h4>The hiring workflow around the matching</h4>
+          <span class="ctx">your public roadmap: ATS and job tracking in 2027</span>
+          <p>
+            Matching is the hard part and you have already done it. What sits around it is a great deal of unglamorous product:
+            companies and their contacts, submitting a candidate to a client and capturing the reply, interview rounds, offers and
+            negotiation, placements, commission, invoices, guarantee windows, and a client portal where they approve people without
+            a login. <strong>I have built all of it, shipped it, and know which parts look simple and are not.</strong>
+            That is the cheapest 12–18 months of roadmap available to you.
+          </p>
+        </div>
+      </div>
+
+      <div class="bring-item">
+        <span class="bring-idx">02</span>
+        <div>
+          <h4>A candidate-facing reason, not just a score</h4>
+          <span class="ctx">you already show a percentage; the explanation is the next step</span>
+          <p>
+            Your match score is the most valuable thing on the site, because it is why a candidate believes you. The natural next
+            step is letting the candidate see <em>why</em>: which skills matched, which requirement was the gap, and what would make
+            them stronger for that role. <strong>I built exactly this for recruiters, including the ability to contest a judgement
+            and get a human review.</strong> On the candidate side, it becomes the reason people come back.
+          </p>
+        </div>
+      </div>
+
+      <div class="bring-item">
+        <span class="bring-idx">03</span>
+        <div>
+          <h4>The compliance report your buyers will ask for</h4>
+          <span class="ctx">you log decisions and publish weights; the exportable report is the missing piece</span>
+          <p>
+            Saying "EU AI Act ready" wins the first conversation. Winning procurement means handing over a document: how many
+            rankings were overridden, whether scoring drifted, what the distribution looks like across groups, and a plain-language
+            cover note tying it to the regulation. <strong>I have already built every ingredient that report needs,</strong> including
+            the bias tracking and the override history. It is the highest-value two weeks I could spend.
+          </p>
+        </div>
+      </div>
+
+      <div class="bring-item">
+        <span class="bring-idx">04</span>
+        <div>
+          <h4>Fairer screening at the point of upload</h4>
+          <span class="ctx">a CV carries far more than the role needs</span>
+          <p>
+            A CV often contains health, religion, ethnicity, marital status, sometimes an ID number, none of which should influence
+            a ranking. Rather than trusting the model to ignore it, the product can remove it on upload, show the reviewer what was
+            removed, and keep the original available. <strong>It is a visible fairness feature a customer can point at,</strong>
+            and it protects the scoring from data it should never have seen.
+          </p>
+        </div>
+      </div>
+
+      <div class="bring-item">
+        <span class="bring-idx">05</span>
+        <div>
+          <h4>Assistants that keep the marketplace warm</h4>
+          <span class="ctx">the competitor to a cold talent pool is a dead talent pool</span>
+          <p>
+            You have thousands of pre-scored candidates. The risk as you scale is that they go stale and the pool stops being the
+            reason people come. I have built the assistants that keep a pool alive: noticing when a good candidate has gone quiet,
+            re-engaging with consent checked first, nurturing people towards a role that did not exist when they signed up, and
+            telling a recruiter which relationships need attention this week. <strong>A pool of three thousand is a far stronger
+            asset with that running on it.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="bring-item">
+        <span class="bring-idx">06</span>
+        <div>
+          <h4>Billing that European finance teams accept</h4>
+          <span class="ctx">Luxembourg HQ, team-based plans</span>
+          <p>
+            SEPA Direct Debit, EUR invoices with the right VAT treatment, recovery from failed payments, and a portal where a customer
+            can change plan or download an invoice without emailing support. Unsexy, and it is the difference between a procurement
+            process that closes and one that stalls for a quarter. <strong>I have shipped this on Stripe already.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <div class="callout-body">
+        <p><strong>If I could only do one:</strong> the compliance report. A hiring marketplace's entire promise is fairness, and the
+        proof of fairness is a document you can hand to somebody who does not trust you yet. That is not a compliance chore at the
+        end of the roadmap. For this product it is the thing that closes the sale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="sec" id="learn">
+    <div class="sec-head">
+      <p class="kicker">What I'd learn from you</p>
+      <h2>The honest half of the trade</h2>
+      <p class="lead">
+        I have built a strong product for one customer at a time. These are the things I have not done, and I am not going to pretend otherwise.
+      </p>
+    </div>
+    <div class="areas">
+      <div class="area v">
+        <div class="area-top"><h3>Running a marketplace</h3></div>
+        <p class="area-purpose">Different physics from single-tenant software.</p>
+        <ul class="feat">
+          <li>Everything I built assumes one customer and their own data. A marketplace has two sides with competing incentives.</li>
+          <li>Liquidity, cold start, and the abuse surface of letting thousands of recruiters search a shared pool. I have read about these, not lived them.</li>
+          <li><b>I want to learn this from the people doing it.</b></li>
+        </ul>
+      </div>
+      <div class="area t">
+        <div class="area-top"><h3>Designing for job seekers</h3></div>
+        <p class="area-purpose">My users were recruiters. Yours also have a choice.</p>
+        <ul class="feat">
+          <li>A candidate owes you nothing and will leave in ten seconds if the experience wastes their time.</li>
+          <li>A feed that ranks well, a one-tap apply, and a score that makes sense are harder from the candidate's side of the table.</li>
+          <li><b>Mobile is not optional there.</b> A genuinely new discipline for me.</li>
+        </ul>
+      </div>
+      <div class="area b">
+        <div class="area-top"><h3>Working inside a team</h3></div>
+        <p class="area-purpose">Solo teaches breadth. A team teaches craft.</p>
+        <ul class="feat">
+          <li>Being the only engineer made me decisive; it did not make me good at fast, rigorous review.</li>
+          <li>I have never had a colleague tell me an approach was wrong before I shipped it. I want that.</li>
+          <li><b>I want to be a Senior Engineer on a team, not the only engineer on a product.</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="sec" id="plan">
+    <div class="sec-head">
+      <p class="kicker">First ninety days</p>
+      <h2>What I would actually do</h2>
+      <p class="lead">A default plan, to be replaced by whatever you tell me on day one.</p>
+    </div>
+    <div class="plan">
+      <div class="plan-card p1">
+        <p class="plan-when">Days 1–30</p>
+        <h4>Learn the product the way a user does</h4>
+        <ul>
+          <li>Go through the whole flow as a candidate, then as a hiring manager, and write down what I found confusing.</li>
+          <li>Ship one small, visible improvement in the path from application to ranked shortlist.</li>
+          <li>Sit in on calls with the people who talk to candidates and to customers.</li>
+          <li>Learn from your engineers where the roadmap genuinely hurts.</li>
+        </ul>
+      </div>
+      <div class="plan-card p2">
+        <p class="plan-when">Days 31–60</p>
+        <h4>Own a surface end to end</h4>
+        <ul>
+          <li>Take the compliance reporting work and ship a first version a customer could actually send to procurement.</li>
+          <li>Make every part of it readable by someone who is not an engineer.</li>
+          <li>Pair with somebody on it, so it is never a single point of failure.</li>
+        </ul>
+      </div>
+      <div class="plan-card p3">
+        <p class="plan-when">Days 61–90</p>
+        <h4>Lead something that compounds</h4>
+        <ul>
+          <li>Either the first slice of the hiring workflow you have planned, or the candidate-facing match explanation, whichever you need more.</li>
+          <li>Write the proposal, let it be argued with, then build it with somebody else.</li>
+          <li>Leave documentation and tests behind, not just working software.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="sec" id="how">
+    <div class="sec-head">
+      <p class="kicker">How I work</p>
+      <h2>Five things you can hold me to</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="width:200px;">Principle</th><th>What it means in practice</th></tr></thead>
+        <tbody>
+          <tr><td>Build for the person using it</td><td>Recruiters are busy and candidates are impatient. If a feature adds steps without removing more, it is not finished.</td></tr>
+          <tr><td>Make the AI contestable</td><td>Anything that judges a person should be explainable, overridable and appealable. That is a product requirement, not just a legal one.</td></tr>
+          <tr><td>Prefer boring over clever</td><td>Fewer moving parts, fewer 3am calls. I would rather do one thing well than three things fashionably.</td></tr>
+          <tr><td>Ship, then look at the data</td><td>I have guessed wrong about which features matter often enough to stop guessing. Release it, watch it, adjust.</td></tr>
+          <tr><td>Say when I don't know</td><td>Especially about your product and your market. A naive question in week one beats a confident mistake in week six.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="contact">
+      <h2>I would like to talk</h2>
+      <p>
+        If a principal-level engineer who has already built the hiring workflow, the assistive AI and the compliance surface you are
+        heading towards is useful to you, <strong>I would welcome a technical conversation</strong>, ideally with your engineers in
+        the room. Happy to go deeper on any area above, including the things I would do differently a second time.
+      </p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://linkedin.com/in/arinsuryavanshi" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arr">↗</span></a>
+        <a class="btn" href="mailto:arins.inc@gmail.com" >Email <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="mono">Arin Suryavanshi · Senior Software Engineer · Application to Skillbourg · December 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+
+  var saved = null;
+  try { saved = localStorage.getItem('arin-pitch-theme'); } catch(e){}
+  if (saved) root.setAttribute('data-theme', saved);
+
+  var btn = document.getElementById('theme-toggle');
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('arin-pitch-theme', next); } catch(e){}
+  });
+
+  var links = document.querySelectorAll('.nav-links a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var sections = Object.keys(map).map(function(id){ return document.getElementById(id); });
+
+  var ticking = false;
+  function update(){
+    var pos = window.scrollY + 128;
+    var current = null;
+    sections.forEach(function(s){ if (s && s.offsetTop <= pos) current = s.id; });
+    links.forEach(function(a){
+      if (a.getAttribute('href').slice(1) === current) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(update); }
+  }, { passive:true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
