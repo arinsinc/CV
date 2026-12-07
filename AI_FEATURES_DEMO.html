@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How WorkOxide's AI-native recruiting platform works end-to-end: reactive intelligence, proactive agents, autonomous workflows and the EU-AI-Act-compliant human-in-the-loop governance layer.">
+<meta name="color-scheme" content="light dark">
+<title>WorkOxide — AI-Native Recruiting Platform · How the AI Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ================= THEME TOKENS (brand-matched to saas.html) ================= */
+  :root, [data-theme="dark"]{
+    --bg:#0B0E14;
+    --glow-1:rgba(255,138,61,0.07);
+    --glow-2:rgba(79,209,197,0.07);
+    --glow-3:rgba(121,120,255,0.06);
+    --surface:#131A24;
+    --surface-2:#1A2330;
+    --surface-3:#0F141C;
+    --border:#2A3446;
+    --border-strong:#3A4256;
+    --text-1:#EDEFF3;
+    --text-2:#9AA5B5;
+    --text-3:#5C667A;
+    --amber:#FF8A3D;
+    --amber-soft:rgba(255,138,61,0.14);
+    --teal:#4FD1C5;
+    --teal-soft:rgba(79,209,197,0.12);
+    --violet:#A78BFA;
+    --violet-soft:rgba(167,139,250,0.14);
+    --blue:#5EA8FF;
+    --blue-soft:rgba(94,168,255,0.12);
+    --red:#FF5C68;
+    --red-soft:rgba(255,92,104,0.12);
+    --green:#5FDB8F;
+    --green-soft:rgba(95,219,143,0.12);
+    --gold:#C9A97C;
+    --gold-soft:rgba(201,169,124,0.12);
+    --line:#3A4256;
+    --shadow:0 18px 40px -22px rgba(0,0,0,0.7);
+    --nav-bg:rgba(11,14,20,0.82);
+    --on-accent-dark:#221003;
+    --on-accent-teal:#04211E;
+    --on-accent-violet:#150F2E;
+    --grid-line:rgba(90,105,130,0.10);
+  }
+  [data-theme="light"]{
+    --bg:#F5F7FA;
+    --glow-1:rgba(194,65,12,0.08);
+    --glow-2:rgba(15,118,110,0.08);
+    --glow-3:rgba(91,60,190,0.07);
+    --surface:#FFFFFF;
+    --surface-2:#EEF1F6;
+    --surface-3:#E7EBF2;
+    --border:#D9DFE9;
+    --border-strong:#C2CAD8;
+    --text-1:#171C26;
+    --text-2:#45505F;
+    --text-3:#6B7686;
+    --amber:#C2410C;
+    --amber-soft:rgba(194,65,12,0.10);
+    --teal:#0F766E;
+    --teal-soft:rgba(15,118,110,0.10);
+    --violet:#6D28D9;
+    --violet-soft:rgba(109,40,217,0.10);
+    --blue:#1D4ED8;
+    --blue-soft:rgba(29,78,216,0.09);
+    --red:#DC2626;
+    --red-soft:rgba(220,38,38,0.08);
+    --green:#15803D;
+    --green-soft:rgba(21,128,61,0.09);
+    --gold:#92600A;
+    --gold-soft:rgba(146,96,10,0.10);
+    --line:#C6CEDA;
+    --shadow:0 18px 40px -26px rgba(23,28,38,0.35);
+    --nav-bg:rgba(245,247,250,0.85);
+    --on-accent-dark:#2A1400;
+    --on-accent-teal:#04211E;
+    --on-accent-violet:#1E1039;
+    --grid-line:rgba(60,72,95,0.08);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 12% -4%, var(--glow-1), transparent 60%),
+      radial-gradient(1100px 520px at 88% 6%, var(--glow-2), transparent 60%),
+      radial-gradient(900px 420px at 50% 110%, var(--glow-3), transparent 60%),
+      var(--bg);
+    color:var(--text-1);
+    font-family:'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{ color:var(--teal); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:4px; }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  .skip-link{
+    position:absolute; left:-999px; top:0; z-index:100;
+    background:var(--surface-2); color:var(--text-1);
+    padding:10px 16px; border-radius:0 0 8px 0;
+    font-family:'IBM Plex Mono',monospace; font-size:12px;
+  }
+  .skip-link:focus{ left:0; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px 80px; }
+  section{ scroll-margin-top:88px; }
+
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em; line-height:1.14; }
+  h2{ font-size:clamp(26px,3.2vw,38px); margin:0 0 10px; }
+  h3{ font-size:18px; margin:0 0 6px; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  /* ================= NAV ================= */
+  .site-nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--nav-bg);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:0 24px;
+    height:60px; display:flex; align-items:center; gap:20px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;
+    color:var(--text-1); white-space:nowrap;
+  }
+  .brand:hover{ text-decoration:none; }
+  .brand-dot{
+    width:10px; height:10px; border-radius:50%; flex:none;
+    background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 3px var(--amber-soft);} 50%{ box-shadow:0 0 0 7px rgba(255,138,61,0.05);} }
+  .nav-links{
+    display:flex; gap:2px; margin-left:auto; align-items:center;
+    list-style:none; padding:0;
+  }
+  .nav-links a{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px;
+    color:var(--text-2); padding:7px 10px; border-radius:8px; white-space:nowrap;
+  }
+  .nav-links a:hover{ color:var(--text-1); background:var(--surface-2); text-decoration:none; }
+  .nav-links a[aria-current="true"]{ color:var(--amber); background:var(--amber-soft); }
+
+  .theme-toggle{
+    width:34px; height:34px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-1);
+    display:grid; place-items:center; flex:none;
+  }
+  .theme-toggle:hover{ border-color:var(--border-strong); }
+  .theme-toggle svg{ width:16px; height:16px; }
+  .theme-toggle .icon-sun{ display:none; }
+  [data-theme="light"] .theme-toggle .icon-sun{ display:block; }
+  [data-theme="light"] .theme-toggle .icon-moon{ display:none; }
+
+  @media (max-width:900px){
+    .nav-inner{ gap:10px; }
+    .nav-links{ overflow-x:auto; scrollbar-width:none; max-width:calc(100vw - 150px); }
+    .nav-links::-webkit-scrollbar{ display:none; }
+  }
+
+  /* ================= HERO ================= */
+  .hero{ padding:74px 0 50px; border-bottom:1px solid var(--border); }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px;
+    letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--teal); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:8px; height:8px; border-radius:50%;
+    background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft);
+  }
+  .hero h1{
+    font-weight:600; font-size:clamp(34px,5vw,60px);
+    margin:0 0 18px; max-width:20ch;
+  }
+  .hero h1 span{ color:var(--text-2); font-weight:400; }
+  .hero-sub{ color:var(--text-2); font-size:17px; line-height:1.65; max-width:72ch; margin:0 0 26px; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:13px;
+    padding:11px 18px; border-radius:11px; cursor:pointer;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-1);
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); border-color:var(--border-strong); text-decoration:none; }
+  .btn-primary{ background:var(--amber); border-color:var(--amber); color:var(--on-accent-dark); font-weight:500; }
+  .btn-primary:hover{ background:#FF9E5C; border-color:#FF9E5C; }
+  .btn .arr{ opacity:.6; }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .stat{
+    border:1px solid var(--border); background:var(--surface-2);
+    border-radius:14px; padding:18px 18px 16px;
+  }
+  .stat b{ display:block; font-family:'Space Grotesk',sans-serif; font-size:30px; font-weight:600; letter-spacing:-0.02em; color:var(--text-1); }
+  .stat .stat-num{ color:var(--amber); }
+  .stat .stat-num.teal{ color:var(--teal); }
+  .stat .stat-num.violet{ color:var(--violet); }
+  .stat .stat-num.blue{ color:var(--blue); }
+  .stat span{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-3); }
+  @media (max-width:760px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ================= SECTIONS ================= */
+  .section{ padding:60px 0 8px; }
+  .section-head{
+    display:flex; align-items:flex-start; gap:16px; margin-bottom:26px;
+    border-top:1px solid var(--border); padding-top:28px;
+  }
+  .section-index{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--amber);
+    border:1px solid var(--border); background:var(--surface-2);
+    padding:6px 10px; border-radius:9px; flex:none; margin-top:4px;
+  }
+  .section-head p{ color:var(--text-2); margin:0; max-width:66ch; }
+  .section-note{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-3); margin:8px 0 0; }
+
+  .card{
+    border:1px solid var(--border); background:var(--surface-2);
+    border-radius:16px; padding:22px; height:100%;
+  }
+  .card h3{ font-size:17px; }
+  .card p{ color:var(--text-2); font-size:13.5px; margin:6px 0 0; }
+
+  /* ================= LAYER BAND (overview) ================= */
+  .layers{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:6px; }
+  .layer{
+    border:1px solid var(--border); background:var(--surface-2);
+    border-radius:16px; padding:20px 18px; position:relative; overflow:hidden;
+    border-top:3px solid var(--accent, var(--amber));
+  }
+  .layer.accent-amber{ --accent:var(--amber); --soft:var(--amber-soft); }
+  .layer.accent-teal{ --accent:var(--teal); --soft:var(--teal-soft); }
+  .layer.accent-violet{ --accent:var(--violet); --soft:var(--violet-soft); }
+  .layer.accent-blue{ --accent:var(--blue); --soft:var(--blue-soft); }
+  .layer h3{ font-size:16px; margin-bottom:4px; display:flex; align-items:center; gap:8px; }
+  .layer h3 .lay-ico{
+    width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--soft); color:var(--accent); flex:none;
+  }
+  .layer h3 .lay-ico svg{ width:16px; height:16px; }
+  .layer .lay-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--accent);
+    background:var(--soft); border-radius:999px; padding:3px 8px; display:inline-block; margin:2px 0 10px;
+  }
+  .layer p{ color:var(--text-2); font-size:13px; margin:0 0 12px; }
+  .layer ul{ list-style:none; padding:0; margin:0; }
+  .layer li{
+    font-size:12.5px; color:var(--text-1); padding:6px 0 6px 18px; position:relative; border-top:1px dashed var(--border);
+  }
+  .layer li::before{
+    content:""; position:absolute; left:2px; top:12px; width:7px; height:7px; border-radius:50%; background:var(--accent);
+  }
+  .layer li small{ display:block; color:var(--text-3); font-size:11px; }
+  @media (max-width:860px){ .layers{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .layers{ grid-template-columns:1fr; } }
+
+  /* ================= ARCHITECTURE ================= */
+  .arch{ display:flex; flex-direction:column; gap:0; }
+  .arch-node{
+    display:flex; align-items:center; gap:16px;
+    border:1px solid var(--border); background:var(--surface-2);
+    border-radius:14px; padding:14px 18px;
+  }
+  .arch-node .an-ico{
+    width:40px; height:40px; border-radius:11px; display:grid; place-items:center; flex:none;
+    background:var(--soft, var(--amber-soft)); color:var(--accent, var(--amber));
+  }
+  .arch-node .an-ico svg{ width:20px; height:20px; }
+  .arch-node b{ font-family:'Space Grotesk',sans-serif; font-size:15px; display:block; }
+  .arch-node span{ color:var(--text-3); font-size:12.5px; }
+  .arch-node .an-side{ margin-left:auto; text-align:right; flex:none; }
+  .arch-node .an-side .mono{ color:var(--teal); font-size:11.5px; }
+  .arch-link{
+    width:2px; height:26px; margin-left:29px; position:relative; background:var(--line);
+  }
+  .arch-link::after{
+    content:""; position:absolute; left:-4px; bottom:-1px;
+    border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid var(--line);
+  }
+  .arch-sidebar{ margin-top:14px; display:grid; gap:10px; }
+  .arch-side .card{ padding:14px 16px; }
+  .arch-side .card b{ font-family:'Space Grotesk',sans-serif; font-size:14px; display:flex; gap:8px; align-items:center; }
+  .arch-side .card b svg{ width:16px; height:16px; color:var(--teal); }
+  .arch-side .card p{ margin:4px 0 0; font-size:12.5px; }
+  @media (min-width:900px){
+    .arch-grid{ display:grid; grid-template-columns:1.55fr 1fr; gap:22px; align-items:start; }
+  }
+
+  /* ================= HORIZONTAL FLOW (diagrams) ================= */
+  .hflow{ display:flex; align-items:stretch; gap:0; }
+  .hflow-node{
+    flex:1 1 0; min-width:128px;
+    border:1px solid var(--border); background:var(--surface-2);
+    border-radius:12px; padding:12px 12px 11px; text-align:center;
+    border-top:3px solid var(--accent, var(--amber));
+  }
+  .hflow-node .hf-ico{
+    width:30px; height:30px; margin:0 auto 8px; border-radius:9px; display:grid; place-items:center;
+    background:var(--soft, var(--amber-soft)); color:var(--accent, var(--amber));
+  }
+  .hflow-node .hf-ico svg{ width:15px; height:15px; }
+  .hflow-node b{ font-family:'Space Grotesk',sans-serif; font-size:13px; display:block; line-height:1.25; }
+  .hflow-node small{ display:block; color:var(--text-3); font-size:11px; margin-top:3px; line-height:1.35; }
+  .hflow-node.accent-amber{ --accent:var(--amber); --soft:var(--amber-soft); }
+  .hflow-node.accent-teal{ --accent:var(--teal); --soft:var(--teal-soft); }
+  .hflow-node.accent-violet{ --accent:var(--violet); --soft:var(--violet-soft); }
+  .hflow-node.accent-blue{ --accent:var(--blue); --soft:var(--blue-soft); }
+  .hflow-node.accent-green{ --accent:var(--green); --soft:var(--green-soft); }
+  .hflow-node.accent-red{ --accent:var(--red); --soft:var(--red-soft); }
+  .hflow-node.accent-gold{ --accent:var(--gold); --soft:var(--gold-soft); }
+  .hflow-link{
+    flex:none; width:46px; display:grid; place-items:center; color:var(--text-3); align-self:center;
+  }
+  .hflow-link svg{ width:20px; height:20px; }
+  .hflow-link .lbl{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--text-3); text-align:center; margin-top:2px; line-height:1.15;
+  }
+  @media (max-width:860px){
+    .hflow{ flex-direction:column; }
+    .hflow-link{ width:auto; height:34px; transform:rotate(90deg); }
+    .hflow-link .lbl{ display:none; }
+  }
+
+  /* ================= ASYNC DEMO ================= */
+  .async-demo{
+    border:1px solid var(--border); background:var(--surface-3);
+    border-radius:16px; padding:22px; margin-top:22px;
+  }
+  .async-demo .ad-head{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .async-demo .ad-head b{ font-family:'Space Grotesk',sans-serif; font-size:15px; }
+  .async-demo .ad-head .mono{ color:var(--text-3); font-size:11.5px; }
+  .ad-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
+  .ad-step{
+    border:1px solid var(--border); background:var(--surface-2); border-radius:12px;
+    padding:14px; position:relative; min-height:104px;
+  }
+  .ad-step .ad-n{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-3);
+    border:1px solid var(--border); border-radius:7px; padding:2px 7px; display:inline-block; margin-bottom:8px;
+  }
+  .ad-step b{ font-family:'Space Grotesk',sans-serif; font-size:13px; display:block; }
+  .ad-step p{ margin:4px 0 0; font-size:11.5px; color:var(--text-3); line-height:1.4; }
+  .ad-step.is-active{ border-color:var(--teal); background:var(--teal-soft); }
+  .ad-step.is-active .ad-n{ color:var(--teal); border-color:var(--teal); }
+  .ad-step.is-done{ border-color:var(--green); background:var(--green-soft); }
+  .ad-step.is-done .ad-n{ color:var(--green); border-color:var(--green); }
+  .ad-console{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.7;
+    background:#0A0D13; border:1px solid var(--border); border-radius:12px; padding:16px;
+    color:var(--text-2); min-height:120px; white-space:pre-wrap;
+  }
+  [data-theme="light"] .ad-console{ background:#0B0E14; }
+  .ad-console .c-in{ color:#7EE0D4; }
+  .ad-console .c-ok{ color:#7BE0A7; }
+  .ad-console .c-dim{ color:#5C667A; }
+  .ad-console .c-amber{ color:#FFB27A; }
+  .ad-console .cursor{ display:inline-block; width:8px; height:14px; background:var(--teal); vertical-align:-2px; animation:blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  @media (max-width:760px){ .ad-steps{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ================= SCORING ================= */
+  .score-bars{ display:grid; gap:14px; }
+  .score-row{ display:grid; grid-template-columns:150px 1fr 46px; align-items:center; gap:14px; }
+  .score-row .sr-label{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-2); }
+  .score-row .sr-label b{ color:var(--text-1); font-weight:500; }
+  .score-row .sr-val{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--amber); text-align:right; }
+  .bar-track{ height:14px; border-radius:8px; background:var(--surface-3); border:1px solid var(--border); overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:8px; width:0; transition:width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .bar-fill.f-amber{ background:linear-gradient(90deg,var(--amber),#FFB27A); }
+  .bar-fill.f-teal{ background:linear-gradient(90deg,var(--teal),#7EE0D4); }
+  .bar-fill.f-violet{ background:linear-gradient(90deg,var(--violet),#C4B5FD); }
+  .bar-fill.f-blue{ background:linear-gradient(90deg,var(--blue),#9CC6FF); }
+  .formula{
+    font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:var(--text-1);
+    background:var(--surface-3); border:1px solid var(--border); border-radius:12px;
+    padding:16px 18px; overflow-x:auto; white-space:nowrap;
+  }
+  .formula .f-amber{ color:var(--amber); }
+  .formula .f-teal{ color:var(--teal); }
+  .formula .f-violet{ color:var(--violet); }
+  .formula .f-blue{ color:var(--blue); }
+
+  /* ================= AGENT CARDS ================= */
+  .agent-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .agent-card{
+    border:1px solid var(--border); background:var(--surface-2);
+    border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:0;
+    border-top:3px solid var(--accent, var(--amber));
+  }
+  .agent-card .ag-head{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .agent-card .ag-num{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent);
+    background:var(--soft); border-radius:7px; padding:2px 7px; flex:none;
+  }
+  .agent-card h3{ font-size:15px; line-height:1.25; }
+  .agent-card .ag-desc{ color:var(--text-2); font-size:13px; margin:0 0 14px; }
+  .agent-card .ag-meta{ margin-top:auto; border-top:1px dashed var(--border); padding-top:12px; display:grid; gap:7px; }
+  .agent-card .ag-meta div{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .agent-card .ag-meta .k{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--text-3); text-transform:uppercase; letter-spacing:0.05em; }
+  .agent-card .ag-meta .v{ font-size:12px; color:var(--text-1); text-align:right; }
+  .agent-card .ag-meta .v.autonomy-suggest{ color:var(--blue); }
+  .agent-card .ag-meta .v.autonomy-draft{ color:var(--amber); }
+  .agent-card .ag-meta .v.autonomy-execute{ color:var(--teal); }
+  .badge{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; border-radius:999px; padding:2px 8px; flex:none;
+  }
+  .badge.b-teal{ color:var(--teal); background:var(--teal-soft); }
+  .badge.b-amber{ color:var(--amber); background:var(--amber-soft); }
+  .badge.b-violet{ color:var(--violet); background:var(--violet-soft); }
+  .badge.b-blue{ color:var(--blue); background:var(--blue-soft); }
+  .badge.b-green{ color:var(--green); background:var(--green-soft); }
+  .badge.b-gold{ color:var(--gold); background:var(--gold-soft); }
+  @media (max-width:900px){ .agent-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .agent-grid{ grid-template-columns:1fr; } }
+
+  /* ================= TIMELINE (approval flows) ================= */
+  .flow-timeline{ list-style:none; padding:0; margin:0; }
+  .flow-step{ display:grid; grid-template-columns:42px 1fr; gap:14px; padding:0 0 18px; position:relative; }
+  .flow-step:not(:last-child)::before{
+    content:""; position:absolute; left:20px; top:44px; bottom:0; width:2px; background:var(--line);
+  }
+  .flow-dot{
+    width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+    font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:500;
+    border:1px solid var(--border); background:var(--surface-3); color:var(--text-3);
+  }
+  .flow-step.amber .flow-dot{ color:var(--amber); border-color:var(--amber); background:var(--amber-soft); }
+  .flow-step.teal .flow-dot{ color:var(--teal); border-color:var(--teal); background:var(--teal-soft); }
+  .flow-step.violet .flow-dot{ color:var(--violet); border-color:var(--violet); background:var(--violet-soft); }
+  .flow-step.green .flow-dot{ color:var(--green); border-color:var(--green); background:var(--green-soft); }
+  .flow-step.blue .flow-dot{ color:var(--blue); border-color:var(--blue); background:var(--blue-soft); }
+  .flow-body b{ font-family:'Space Grotesk',sans-serif; font-size:14.5px; display:block; margin-bottom:2px; }
+  .flow-body p{ margin:0; color:var(--text-2); font-size:13px; }
+  .flow-tool{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+    color:var(--text-3); background:var(--surface-3); border:1px solid var(--border);
+    border-radius:6px; padding:2px 8px; margin-top:6px;
+  }
+  @media (max-width:520px){
+    .flow-step{ grid-template-columns:36px 1fr; gap:12px; }
+    .flow-dot{ width:36px; height:36px; }
+    .flow-step:not(:last-child)::before{ left:17px; }
+  }
+
+  /* ================= TABS ================= */
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .tab{
+    font-family:'IBM Plex Mono',monospace; font-size:12px;
+    padding:9px 14px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-2);
+  }
+  .tab:hover{ border-color:var(--border-strong); color:var(--text-1); }
+  .tab.is-active{ border-color:var(--teal); background:var(--teal-soft); color:var(--teal); }
+  .tab-panel{ display:none; }
+  .tab-panel.is-active{ display:block; animation:fadein .3s ease; }
+  @keyframes fadein{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none;} }
+
+  /* ================= PREDICTION / SEASONAL ================= */
+  .season{ display:grid; grid-template-columns:repeat(12,1fr); gap:6px; align-items:end; height:150px; padding-top:10px; }
+  .season .s-col{ display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+  .season .s-bar{
+    width:100%; border-radius:5px 5px 2px 2px; background:linear-gradient(180deg,var(--teal),var(--blue));
+    transition:height .8s cubic-bezier(.2,.8,.2,1); height:var(--h);
+    min-height:6px; opacity:.9;
+  }
+  .season .s-col.hi .s-bar{ background:linear-gradient(180deg,var(--amber),#FFB27A); }
+  .season .s-col.lo .s-bar{ background:linear-gradient(180deg,#8A93A6,#5C667A); }
+  .season .s-lbl{ font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--text-3); }
+  .pred-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .pred-stage{
+    flex:1 1 0; min-width:120px; border:1px solid var(--border); border-radius:12px;
+    background:var(--surface-3); padding:12px; text-align:center;
+  }
+  .pred-stage b{ font-family:'Space Grotesk',sans-serif; font-size:13px; display:block; color:var(--text-1); }
+  .pred-stage .pct{ font-family:'IBM Plex Mono',monospace; font-size:20px; color:var(--teal); display:block; margin:4px 0; }
+  .pred-stage small{ color:var(--text-3); font-size:10.5px; }
+
+  /* ================= COMPLIANCE ================= */
+  .comp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .comp-item{
+    border:1px solid var(--border); background:var(--surface-2); border-radius:16px; padding:20px;
+  }
+  .comp-item .ci-ico{ width:38px; height:38px; border-radius:11px; display:grid; place-items:center; margin-bottom:12px;
+    background:var(--green-soft); color:var(--green); }
+  .comp-item .ci-ico svg{ width:19px; height:19px; }
+  .comp-item h3{ font-size:15px; }
+  .comp-item p{ color:var(--text-2); font-size:13px; margin:6px 0 0; }
+  @media (max-width:860px){ .comp-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .comp-grid{ grid-template-columns:1fr; } }
+
+  /* ================= AUTONOMY SPECTRUM ================= */
+  .spectrum{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .spec-card{ border:1px solid var(--border); border-radius:14px; padding:16px; background:var(--surface-2); }
+  .spec-card .spec-h{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .spec-card .spec-h svg{ width:18px; height:18px; }
+  .spec-card.spec-1{ border-top:3px solid var(--blue); } .spec-card.spec-1 svg{ color:var(--blue); }
+  .spec-card.spec-2{ border-top:3px solid var(--amber); } .spec-card.spec-2 svg{ color:var(--amber); }
+  .spec-card.spec-3{ border-top:3px solid var(--teal); } .spec-card.spec-3 svg{ color:var(--teal); }
+  .spec-card b{ font-family:'Space Grotesk',sans-serif; font-size:14px; }
+  .spec-card p{ color:var(--text-2); font-size:12.5px; margin:0; }
+  @media (max-width:700px){ .spectrum{ grid-template-columns:1fr; } }
+
+  /* ================= REACTIVE ENDPOINT TILES ================= */
+  .tile-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .tile{
+    border:1px solid var(--border); background:var(--surface-2); border-radius:14px;
+    padding:16px 16px 14px; display:flex; flex-direction:column;
+  }
+  .tile .t-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .tile .t-ico{ width:32px; height:32px; border-radius:9px; display:grid; place-items:center; flex:none;
+    background:var(--amber-soft); color:var(--amber); }
+  .tile .t-ico svg{ width:16px; height:16px; }
+  .tile b{ font-family:'Space Grotesk',sans-serif; font-size:14px; line-height:1.25; }
+  .tile .t-path{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--teal); margin-top:2px; }
+  .tile p{ color:var(--text-2); font-size:12.5px; margin:0 0 10px; flex:1; }
+  .tile .t-foot{ border-top:1px dashed var(--border); padding-top:9px; display:flex; gap:6px; flex-wrap:wrap; }
+  @media (max-width:900px){ .tile-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .tile-grid{ grid-template-columns:1fr; } }
+
+  /* ================= TABLE ================= */
+  .tbl{ width:100%; border-collapse:collapse; font-size:13px; }
+  .tbl th{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-3); text-transform:uppercase; letter-spacing:0.05em;
+    text-align:left; padding:10px 12px; border-bottom:1px solid var(--border-strong);
+  }
+  .tbl td{ padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text-2); }
+  .tbl td b{ color:var(--text-1); font-weight:500; }
+  .tbl tr:last-child td{ border-bottom:none; }
+  .tbl-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:14px; background:var(--surface-2); }
+
+  /* ================= FOOTER ================= */
+  .footer{ border-top:1px solid var(--border); padding:36px 0 20px; }
+  .footer .mono{ color:var(--text-3); font-size:11.5px; }
+  .footer .f-links{ display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:18px; margin-top:16px; }
+  .legend-item{ display:flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-2); }
+  .swatch{ width:18px; height:4px; border-radius:3px; display:inline-block; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+    .season .s-bar{ transition:none; }
+    .bar-fill{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      WorkOxide&nbsp;<span class="mono" style="color:var(--text-3);font-size:12px;">/ AI-Native Platform</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#reactive">On-Demand</a></li>
+      <li><a href="#scoring">Scoring</a></li>
+      <li><a href="#proactive">Proactive</a></li>
+      <li><a href="#autonomous">Autonomous</a></li>
+      <li><a href="#intelligence">Intelligence</a></li>
+      <li><a href="#flows">Demo Flows</a></li>
+      <li><a href="#compliance">Compliance</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <p class="eyebrow"><a href="https://workoxide.com" target="_blank" rel="noopener noreferrer">WorkOxide</a> · AI-Native Recruiting Platform</p>
+    <h1>The AI works <span>so your recruiters don't have to.</span></h1>
+    <p class="hero-sub">
+      WorkOxide embeds a full AI layer — <strong style="color:var(--text-1);font-weight:500;">16 on-demand intelligence endpoints</strong> and
+      <strong style="color:var(--text-1);font-weight:500;">15 proactive, autonomous &amp; predictive agents</strong> — built natively on GDPR and the EU AI Act. Every capability proposes or drafts;
+      <strong style="color:var(--text-1);font-weight:500;">recruiters always make the final call</strong>. This page walks through how it all fits together.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#flows">Watch the demo flows <span class="arr">→</span></a>
+      <a class="btn" href="#overview">Platform architecture</a>
+    </div>
+
+    <div class="stats" role="list" aria-label="Platform statistics">
+      <div class="stat" role="listitem"><b class="stat-num">16</b><span>on-demand AI endpoints</span></div>
+      <div class="stat" role="listitem"><b class="stat-num teal">15</b><span>always-on AI agents</span></div>
+      <div class="stat" role="listitem"><b class="stat-num violet">4</b><span>AI layers, one platform</span></div>
+      <div class="stat" role="listitem"><b class="stat-num blue">~5s</b><span>scored results, down from 30s</span></div>
+    </div>
+  </header>
+
+  <!-- ================= 01 OVERVIEW ================= -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="section-head">
+      <span class="section-index">01</span>
+      <div>
+        <h2 id="overview-title">One platform, four AI layers</h2>
+        <p>WorkOxide moves from <em>“CRM with AI features”</em> to <em>“AI-native”</em> across four layers. The deeper you go, the more the platform acts <strong style="color:var(--text-1);font-weight:500;">for</strong> the recruiter — always proposing, never deciding alone.</p>
+      </div>
+    </div>
+
+    <div class="layers">
+      <article class="layer accent-amber">
+        <h3><span class="lay-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>Reactive AI</h3>
+        <span class="lay-tag">On demand · 16 endpoints</span>
+        <p>Instant intelligence the moment a recruiter asks — matching, writing, searching, predicting.</p>
+        <ul>
+          <li>Candidate ↔ job matching <small>weighted, explainable scoring</small></li>
+          <li>Semantic search &amp; copilot <small>natural-language queries</small></li>
+          <li>Salary insights, JD &amp; email drafting <small>async, non-blocking</small></li>
+        </ul>
+      </article>
+      <article class="layer accent-teal">
+        <h3><span class="lay-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>Proactive Agents</h3>
+        <span class="lay-tag">Phase 1 · 6 agents</span>
+        <p>Background agents that watch the pipeline and surface what needs attention, every day.</p>
+        <ul>
+          <li>Next-best-action engine <small>daily 07:00 priorities</small></li>
+          <li>Pipeline health monitor <small>0–100 health scores</small></li>
+          <li>Profile summaries &amp; sourcing briefs <small>event-driven</small></li>
+        </ul>
+      </article>
+      <article class="layer accent-violet">
+        <h3><span class="lay-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14M12 3v0M19 12v0M12 21v0M5 12v0"/><path d="M12 8a4 4 0 0 0-4 4"/></svg></span>Autonomous Agents</h3>
+        <span class="lay-tag">Phase 2 · 4 agents</span>
+        <p>Workflows that run by themselves overnight — sourcing, re-engaging and nurturing candidates.</p>
+        <ul>
+          <li>Autonomous candidate sourcing <small>nightly 01:00</small></li>
+          <li>Re-engagement &amp; nurture agents <small>GDPR consent-gated</small></li>
+          <li>Predictive time-to-fill <small>daily 07:45</small></li>
+        </ul>
+      </article>
+      <article class="layer accent-blue">
+        <h3><span class="lay-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></span>Intelligence &amp; Prediction</h3>
+        <span class="lay-tag">Phase 3 · 5 agents</span>
+        <p>A decision-support layer that forecasts placements, benchmarks salaries and curates talent pools.</p>
+        <ul>
+          <li>Placement probability &amp; revenue forecast <small>daily 06:30</small></li>
+          <li>Market &amp; salary benchmarking <small>weekly snapshots</small></li>
+          <li>Talent intelligence &amp; pool curation <small>monthly / nightly</small></li>
+        </ul>
+      </article>
+    </div>
+    <p class="section-note">Every agent is audit-logged and human-in-the-loop by design — see <a href="#compliance">§08 Compliance &amp; Trust</a>.</p>
+  </section>
+
+  <!-- ================= 02 REACTIVE ================= -->
+  <section class="section" id="reactive" aria-labelledby="reactive-title">
+    <div class="section-head">
+      <span class="section-index">02</span>
+      <div>
+        <h2 id="reactive-title">On-demand intelligence: 16 endpoints</h2>
+        <p>Nine generation capabilities, six transparency &amp; human-oversight endpoints and one async poller. All JWT-authenticated, all tenant-scoped, all available from the API or the UI.</p>
+      </div>
+    </div>
+
+    <div class="tile-grid">
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Candidate ↔ Job Matching</b></div></div>
+        <p>Weighted, explainable scoring (skills 40 / experience 30 / education 15 / location 15) with human-readable reasoning.</p>
+        <div class="t-foot"><span class="badge b-amber">Business+</span><span class="badge b-teal">async</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><b>Salary Insights</b></div></div>
+        <p>Market salary ranges and trend signals for a role, location and experience level.</p>
+        <div class="t-foot"><span class="badge b-amber">Business+</span><span class="badge b-teal">async</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><div><b>Job Description Generator</b></div></div>
+        <p>Professional, role-ready job descriptions from a few keywords.</p>
+        <div class="t-foot"><span class="badge b-green">All plans</span><span class="badge b-teal">async</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8M8 14h5M8 6h13M2 6l1-1M2 10l1-1M2 14l1-1M2 18l1-1"/></svg></span><div><b>Interview Questions</b></div></div>
+        <p>Role- and level-specific interview questions to structure every interview.</p>
+        <div class="t-foot"><span class="badge b-amber">ai_advanced</span><span class="badge b-teal">async</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4V4z"/><path d="M8 9h8M8 13h5"/></svg></span><div><b>Outreach Drafts</b></div></div>
+        <p>Personalised, consent-aware outreach email drafts for candidates and clients.</p>
+        <div class="t-foot"><span class="badge b-amber">ai_advanced</span><span class="badge b-teal">async</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><div><b>Semantic Search</b></div></div>
+        <p>Natural-language candidate search across the whole talent database — not just keywords.</p>
+        <div class="t-foot"><span class="badge b-amber">ai_advanced</span><span class="badge b-teal">async</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></span><div><b>Pipeline Conversion Prediction</b></div></div>
+        <p>Placement probability for any candidate–job pair at a glance.</p>
+        <div class="t-foot"><span class="badge b-amber">ai_advanced</span><span class="badge b-teal">async</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><b>AI Copilot</b></div></div>
+        <p>An in-app conversational copilot that answers questions with full tenant context — synchronous.</p>
+        <div class="t-foot"><span class="badge b-amber">ai_advanced</span><span class="badge b-teal">sync</span></div>
+      </div>
+      <div class="tile">
+        <div class="t-head"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg></span><div><b>Resume Parsing</b></div></div>
+        <p>Structured candidate data (skills, history, education) extracted from any resume text.</p>
+        <div class="t-foot"><span class="badge b-green">All plans</span><span class="badge b-teal">sync</span></div>
+      </div>
+    </div>
+
+    <p class="section-note" style="margin-top:16px;">Plus <strong>6 human-oversight capabilities</strong> — pending review, candidate decision history (right to explanation), override, human-review, contest, and bias metrics — detailed in <a href="#compliance">§08</a>.</p>
+  </section>
+
+  <!-- ================= 03 SCORING ================= -->
+  <section class="section" id="scoring" aria-labelledby="scoring-title">
+    <div class="section-head">
+      <span class="section-index">03</span>
+      <div>
+        <h2 id="scoring-title">Deterministic, explainable scoring</h2>
+        <p>Matching is not a black box. Each candidate–job score is a transparent weighted formula — so every number can be justified, audited and explained to clients or candidates.</p>
+      </div>
+    </div>
+
+    <div class="score-bars" id="score-bars">
+      <div class="score-row"><span class="sr-label"><b>Skills</b></span><div class="bar-track"><div class="bar-fill f-amber" data-w="40"></div></div><span class="sr-val">40%</span></div>
+      <div class="score-row"><span class="sr-label"><b>Experience</b></span><div class="bar-track"><div class="bar-fill f-teal" data-w="30"></div></div><span class="sr-val">30%</span></div>
+      <div class="score-row"><span class="sr-label"><b>Education</b></span><div class="bar-track"><div class="bar-fill f-violet" data-w="15"></div></div><span class="sr-val">15%</span></div>
+      <div class="score-row"><span class="sr-label"><b>Location</b></span><div class="bar-track"><div class="bar-fill f-blue" data-w="15"></div></div><span class="sr-val">15%</span></div>
+    </div>
+    <div class="formula" style="margin-top:16px;">
+      score = <span class="f-amber">skills × 0.40</span> + <span class="f-teal">experience × 0.30</span> + <span class="f-violet">education × 0.15</span> + <span class="f-blue">location × 0.15</span>
+    </div>
+  </section>
+
+  <!-- ================= 04 PROACTIVE AGENTS ================= -->
+  <section class="section" id="proactive" aria-labelledby="proactive-title">
+    <div class="section-head">
+      <span class="section-index">04</span>
+      <div>
+        <h2 id="proactive-title">Proactive agents: watching while you work</h2>
+        <p>Six always-on agents run on schedules and events to keep the pipeline moving. They surface <em>what needs attention</em> before anyone asks.</p>
+      </div>
+    </div>
+
+    <div class="agent-grid">
+      <article class="agent-card" style="--accent:var(--amber);--soft:var(--amber-soft);">
+        <div class="ag-head"><span class="ag-num">5.1</span><h3>Candidate Profile Intelligence</h3></div>
+        <p class="ag-desc">Generates a structured 3-paragraph professional summary for every candidate — refreshed automatically when a profile meaningfully changes.</p>
+        <div class="ag-meta">
+          <div><span class="k">Trigger</span><span class="v">candidate created / updated</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-execute">Auto-execute</span></div>
+          <div><span class="k">Output</span><span class="v">candidate.aiSummary</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--teal);--soft:var(--teal-soft);">
+        <div class="ag-head"><span class="ag-num">5.2</span><h3>Next-Best-Action Engine</h3></div>
+        <p class="ag-desc">Every morning, prioritises the single most impactful action per job — follow-ups, cold leads, jobs with no candidates — scored 0–100.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">daily 07:00</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-suggest">Suggest only</span></div>
+          <div><span class="k">Output</span><span class="v">AiActionSuggestion</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--violet);--soft:var(--violet-soft);">
+        <div class="ag-head"><span class="ag-num">5.3</span><h3>Pipeline Health Monitor</h3></div>
+        <p class="ag-desc">Scores every open job 0–100 and alerts on drought, stalls, candidate ageing and unresponsive clients — with severity levels.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">daily 06:00</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-execute">Alert + suggest</span></div>
+          <div><span class="k">Output</span><span class="v">pipeline health score</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--blue);--soft:var(--blue-soft);">
+        <div class="ag-head"><span class="ag-num">5.4</span><h3>Smart Follow-Up Scheduler</h3></div>
+        <p class="ag-desc">Schedules follow-ups at the optimal time and drafts the email — but only when GDPR marketing consent is valid.</p>
+        <div class="ag-meta">
+          <div><span class="k">Trigger</span><span class="v">email.sent</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-draft">Auto-draft</span></div>
+          <div><span class="k">GDPR</span><span class="v">consent-gated</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--green);--soft:var(--green-soft);">
+        <div class="ag-head"><span class="ag-num">5.5</span><h3>JD → Sourcing Brief</h3></div>
+        <p class="ag-desc">Turns any job description into a structured sourcing brief: ideal profile, must/nice skills, search keywords, talent pools, market availability.</p>
+        <div class="ag-meta">
+          <div><span class="k">Trigger</span><span class="v">job created / updated</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-execute">Auto-execute</span></div>
+          <div><span class="k">Output</span><span class="v">SourcingBrief</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--gold);--soft:var(--gold-soft);">
+        <div class="ag-head"><span class="ag-num">5.6</span><h3>AI Client Report Generator</h3></div>
+        <p class="ag-desc">Drafts client-ready pipeline reports with executive summaries. Recruiters approve before anything reaches the client portal.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">weekly Mon 08:00</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-draft">Auto-draft</span></div>
+          <div><span class="k">Lifecycle</span><span class="v">draft → approved → published</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 05 AUTONOMOUS AGENTS ================= -->
+  <section class="section" id="autonomous" aria-labelledby="autonomous-title">
+    <div class="section-head">
+      <span class="section-index">05</span>
+      <div>
+        <h2 id="autonomous-title">Autonomous agents: the database works back</h2>
+        <p>Four agents run the database while recruiters sleep — sourcing, re-engaging, nurturing and forecasting. They propose and draft; a human approves every send.</p>
+      </div>
+    </div>
+
+    <div class="agent-grid">
+      <article class="agent-card" style="--accent:var(--amber);--soft:var(--amber-soft);">
+        <div class="ag-head"><span class="ag-num">S1</span><h3>Autonomous Candidate Sourcing</h3></div>
+        <p class="ag-desc">Runs the scoring engine across every open job overnight, persisting ranked, deduplicated suggestions — recruiters promote one click into the pipeline.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">nightly 01:00 + on-demand</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-suggest">Suggest only</span></div>
+          <div><span class="k">Output</span><span class="v">ranked sourcing results</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--teal);--soft:var(--teal-soft);">
+        <div class="ag-head"><span class="ag-num">6.1</span><h3>Candidate Re-Engagement</h3></div>
+        <p class="ag-desc">Finds high-value candidates gone cold (60+ days), then drafts personalised messages tied to new roles — consent-gated before any outreach.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">nightly 01:30 + on-demand</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-draft">Suggest + auto-draft</span></div>
+          <div><span class="k">GDPR</span><span class="v">consent-gated</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--violet);--soft:var(--violet-soft);">
+        <div class="ag-head"><span class="ag-num">S2</span><h3>Predictive Time-to-Fill</h3></div>
+        <p class="ag-desc">Forecasts days-to-fill per open job with confidence intervals and an explainable factor breakdown (pipeline depth, seasonality).</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">daily 07:45 + on-demand</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-execute">Informational</span></div>
+          <div><span class="k">Output</span><span class="v">days-to-fill forecast</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--blue);--soft:var(--blue-soft);">
+        <div class="ag-head"><span class="ag-num">S3</span><h3>Automated Candidate Nurture</h3></div>
+        <p class="ag-desc">Nurtures passive candidates with a consent-gated sequence of touchpoints. Every step is drafted by AI and approved by a recruiter before send.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">nightly 02:30 + on-demand</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-draft">Auto-draft</span></div>
+          <div><span class="k">Output</span><span class="v">nurture campaigns</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Autonomy spectrum -->
+    <h3 style="margin-top:34px;margin-bottom:14px;">Autonomy spectrum — every agent sits on it</h3>
+    <div class="spectrum">
+      <div class="spec-card spec-1">
+        <div class="spec-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg><b>Suggest Only</b></div>
+        <p>Surfaces recommendations — e.g. sourcing results, NBA actions. No content created.</p>
+      </div>
+      <div class="spec-card spec-2">
+        <div class="spec-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><b>Auto-Draft</b></div>
+        <p>Drafts content (emails, reports, follow-ups) into the recruiter's queue for review.</p>
+      </div>
+      <div class="spec-card spec-3">
+        <div class="spec-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg><b>Auto-Execute</b></div>
+        <p>Reserved for informational tasks (summaries, alerts, predictions). No sending without approval.</p>
+      </div>
+    </div>
+
+    <!-- Approval flow -->
+    <h3 style="margin-top:34px;margin-bottom:14px;">The human-in-the-loop approval flow (all autonomous agents)</h3>
+    <div class="arch-grid" style="grid-template-columns:1.3fr 1fr;">
+      <ol class="flow-timeline">
+        <li class="flow-step violet">
+          <span class="flow-dot">1</span>
+          <div class="flow-body"><b>Agent scans &amp; scores</b><p>Nightly or on-demand: the agent evaluates candidates, jobs and consent records.</p><span class="flow-tool">@Cron · on-demand API</span></div>
+        </li>
+        <li class="flow-step teal">
+          <span class="flow-dot">2</span>
+          <div class="flow-body"><b>GDPR consent gate</b><p>No valid marketing consent → no outreach. Instead: “refresh consent” or a data-review flag.</p><span class="flow-tool">resolveConsentStatus</span></div>
+        </li>
+        <li class="flow-step amber">
+          <span class="flow-dot">3</span>
+          <div class="flow-body"><b>Draft created</b><p>Personalised message/report drafted into the recruiter's queue as <em>pending</em>.</p><span class="flow-tool">AI service → DB queue</span></div>
+        </li>
+        <li class="flow-step green">
+          <span class="flow-dot">4</span>
+          <div class="flow-body"><b>Recruiter approves</b><p>Approve or dismiss from the dashboard. Nothing is ever sent automatically.</p><span class="flow-tool">/approve · /dismiss</span></div>
+        </li>
+        <li class="flow-step blue">
+          <span class="flow-dot">5</span>
+          <div class="flow-body"><b>Send + audit</b><p>On approval, EmailModule delivers; every decision is written to the audit log.</p><span class="flow-tool">AiDecisionLog · audit</span></div>
+        </li>
+      </ol>
+      <div class="arch-side">
+        <div class="card">
+          <b>Why this matters</b>
+          <p>EU AI Act Art. 22 requires a human in the loop for decisions affecting candidate opportunity. WorkOxide enforces it in the product — not in a policy document.</p>
+        </div>
+        <div class="card">
+          <b>Consent is a feature, not a checkbox</b>
+          <p>Expired consent becomes a “refresh consent” task; no consent becomes a data-review flag. Compliance drives engagement instead of blocking it.</p>
+        </div>
+        <div class="card">
+          <b>Multi-tenant isolation</b>
+          <p>Every agent query is scoped by <span class="mono">organizationId</span> from the JWT. No cross-tenant data ever leaves its owner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 INTELLIGENCE & PREDICTION ================= -->
+  <section class="section" id="intelligence" aria-labelledby="intelligence-title">
+    <div class="section-head">
+      <span class="section-index">06</span>
+      <div>
+        <h2 id="intelligence-title">Intelligence &amp; prediction layer</h2>
+        <p>Five agents turn historical placement data into forward-looking insight — benchmarks, forecasts, signals and curated talent pools.</p>
+      </div>
+    </div>
+
+    <div class="agent-grid">
+      <article class="agent-card" style="--accent:var(--amber);--soft:var(--amber-soft);">
+        <div class="ag-head"><span class="ag-num">7.1</span><h3>Talent Intelligence Engine</h3></div>
+        <p class="ag-desc">Monthly cross-pipeline report: conversion rates by role/location, best sourcing channels, timing benchmarks and anomalies.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">monthly, 1st · 05:00</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-suggest">Advisory · L2</span></div>
+          <div><span class="k">Window</span><span class="v">12 months, minimised</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--teal);--soft:var(--teal-soft);">
+        <div class="ag-head"><span class="ag-num">7.2</span><h3>Market &amp; Salary Benchmarking</h3></div>
+        <p class="ag-desc">Real-time salary ranges, demand &amp; scarcity indices and skill trends per role + location — cached 7 days, GDPR-anonymised.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">weekly, Sun · 03:00</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-execute">Informational · L1</span></div>
+          <div><span class="k">Currency</span><span class="v">EUR / GBP / CHF</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--violet);--soft:var(--violet-soft);">
+        <div class="ag-head"><span class="ag-num">7.3</span><h3>Placement Prediction V2</h3></div>
+        <p class="ag-desc">Portfolio-level placement probability + revenue forecast with confidence intervals and seasonal multipliers.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">daily 06:30</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-suggest">Advisory · L2</span></div>
+          <div><span class="k">Output</span><span class="v">probability + forecast</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--blue);--soft:var(--blue-soft);">
+        <div class="ag-head"><span class="ag-num">7.4</span><h3>Competitive Intelligence Monitor</h3></div>
+        <p class="ag-desc">Data-driven signals from opt-in activity: competing-offer risk, candidate ghosting, client multi-agency — never surveillance.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">daily 07:30</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-execute">Signalling · L1–2</span></div>
+          <div><span class="k">Lifecycle</span><span class="v">unseen → ack → resolved</span></div>
+        </div>
+      </article>
+      <article class="agent-card" style="--accent:var(--green);--soft:var(--green-soft);">
+        <div class="ag-head"><span class="ag-num">7.5</span><h3>Agentic Talent Pool Curation</h3></div>
+        <p class="ag-desc">Nightly health, coverage and engagement scores per talent pool, plus membership suggestions and skill-gap analysis.</p>
+        <div class="ag-meta">
+          <div><span class="k">Schedule</span><span class="v">nightly 02:00</span></div>
+          <div><span class="k">Autonomy</span><span class="v autonomy-suggest">Advisory · L2</span></div>
+          <div><span class="k">Output</span><span class="v">health scores + suggestions</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="arch-grid" style="grid-template-columns:1.1fr 1fr;margin-top:26px;">
+      <div class="card">
+        <h3>Base probability by pipeline stage</h3>
+        <p>The model starts from stage, then adjusts for season, client speed and competing-offer risk — clamped to 0–0.99.</p>
+        <div class="pred-row" style="margin-top:16px;">
+          <div class="pred-stage"><b>Sourced</b><span class="pct">15%</span><small>base</small></div>
+          <div class="pred-stage"><b>Applied</b><span class="pct">25%</span><small>base</small></div>
+          <div class="pred-stage"><b>Shortlisted</b><span class="pct">40%</span><small>base</small></div>
+          <div class="pred-stage"><b>Interview</b><span class="pct">65%</span><small>base</small></div>
+          <div class="pred-stage"><b>Offer</b><span class="pct">85%</span><small>base</small></div>
+        </div>
+        <div class="formula" style="margin-top:16px;">
+          P = stage <span class="f-violet">× seasonal</span> <span class="f-teal">× client_speed</span> <span class="f-amber">× (1 − offer_risk × 0.3)</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>European hiring seasonality</h3>
+        <p>Prediction applies EU hiring-cycle multipliers — peak in Oct/Jan, summer slowdown in Jul.</p>
+        <div class="season" id="season" role="img" aria-label="Seasonal hiring multipliers by month">
+          <div class="s-col hi"><div class="s-bar" style="--h:76%"></div><span class="s-lbl">Jan</span></div>
+          <div class="s-col"><div class="s-bar" style="--h:72%"></div><span class="s-lbl">Feb</span></div>
+          <div class="s-col"><div class="s-bar" style="--h:73%"></div><span class="s-lbl">Mar</span></div>
+          <div class="s-col lo"><div class="s-bar" style="--h:63%"></div><span class="s-lbl">Apr</span></div>
+          <div class="s-col lo"><div class="s-bar" style="--h:53%"></div><span class="s-lbl">May</span></div>
+          <div class="s-col lo"><div class="s-bar" style="--h:47%"></div><span class="s-lbl">Jun</span></div>
+          <div class="s-col lo"><div class="s-bar" style="--h:43%"></div><span class="s-lbl">Jul</span></div>
+          <div class="s-col lo"><div class="s-bar" style="--h:45%"></div><span class="s-lbl">Aug</span></div>
+          <div class="s-col"><div class="s-bar" style="--h:73%"></div><span class="s-lbl">Sep</span></div>
+          <div class="s-col hi"><div class="s-bar" style="--h:80%"></div><span class="s-lbl">Oct</span></div>
+          <div class="s-col"><div class="s-bar" style="--h:70%"></div><span class="s-lbl">Nov</span></div>
+          <div class="s-col lo"><div class="s-bar" style="--h:50%"></div><span class="s-lbl">Dec</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 DEMO FLOWS ================= -->
+  <section class="section" id="flows" aria-labelledby="flows-title">
+    <div class="section-head">
+      <span class="section-index">07</span>
+      <div>
+        <h2 id="flows-title">Three end-to-end demo flows</h2>
+        <p>The same story a demo call should tell: how AI turns a job description into a shortlist, wakes a dormant database, and does it all compliantly.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="End-to-end AI flows">
+      <button class="tab is-active" id="tab-a" role="tab" aria-selected="true" aria-controls="panel-a">Flow A — Job description → shortlist</button>
+      <button class="tab" id="tab-b" role="tab" aria-selected="false" aria-controls="panel-b">Flow B — Wake up dormant candidates</button>
+      <button class="tab" id="tab-c" role="tab" aria-selected="false" aria-controls="panel-c">Flow C — Compliance, by design</button>
+    </div>
+
+    <!-- Flow A -->
+    <div class="tab-panel is-active" id="panel-a" role="tabpanel" aria-labelledby="tab-a">
+      <div class="card">
+        <h3 style="margin-bottom:6px;">From an empty job to a ranked shortlist — with zero manual sourcing</h3>
+        <p style="margin-bottom:18px;">A job is created and within minutes the platform has generated a sourcing brief, run a semantic search, scored every candidate and queued a shortlist.</p>
+        <div class="hflow">
+          <div class="hflow-node accent-amber"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><b>Job created</b><small>JD written or generated</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="lbl">auto</span></div>
+          <div class="hflow-node accent-teal"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg></div><b>Sourcing brief</b><small>ideal profile · keywords · pools</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="lbl">pre-filled</span></div>
+          <div class="hflow-node accent-violet"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div><b>Semantic search</b><small>natural-language query</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="lbl">scored</span></div>
+          <div class="hflow-node accent-green"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Ranked matches</b><small>40/30/15/15 + reasoning</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="lbl">1 click</span></div>
+          <div class="hflow-node accent-blue"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div><b>Shortlist in pipeline</b><small>recruiter promoted</small></div>
+        </div>
+        <p class="section-note" style="margin-top:16px;">Sourcing results are deduplicated against the pipeline — no repeats, no manual sifting. This is how the <em>“job → first candidate”</em> gap collapses from ~1–2 days to minutes.</p>
+      </div>
+    </div>
+
+    <!-- Flow B -->
+    <div class="tab-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+      <div class="card">
+        <h3 style="margin-bottom:6px;">The database works back: re-engaging dormant talent</h3>
+        <p style="margin-bottom:18px;">Your most valuable asset is the candidates you already know. This flow reactivates them — legally, personally and at scale.</p>
+        <div class="hflow">
+          <div class="hflow-node accent-amber"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><b>Nightly scan</b><small>cold 60+ days</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="hflow-node accent-teal"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><b>Consent check</b><small>GDPR gate</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="lbl">valid</span></div>
+          <div class="hflow-node accent-violet"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><b>Personalised draft</b><small>tied to new roles</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="lbl">approve</span></div>
+          <div class="hflow-node accent-green"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div><b>Sent + audited</b><small>recruiter approved</small></div>
+        </div>
+        <div class="arch-grid" style="grid-template-columns:1.4fr 1fr;margin-top:22px;">
+          <div class="card">
+            <h3>What happens without valid consent?</h3>
+            <p>Two graceful, GDPR-correct paths instead of a dead end:</p>
+            <div class="hflow" style="margin-top:14px;">
+              <div class="hflow-node accent-gold"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><b>Consent expired</b><small>“refresh consent” task</small></div>
+              <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              <div class="hflow-node accent-red"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div><b>No consent</b><small>flagged for data review</small></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Recruiter control</h3>
+            <p>Batch approve or reject from a “Re-engagement Opportunities” widget, or switch the agent to Suggest Only. Configurable thresholds: days-cold window, minimum match score, max outreach per week.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flow C -->
+    <div class="tab-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+      <div class="card">
+        <h3 style="margin-bottom:6px;">Compliance, by design — not bolted on</h3>
+        <p style="margin-bottom:18px;">Every AI decision is explainable, auditable, and reversible by a human. This is the loop that makes EU AI Act readiness a feature.</p>
+        <div class="hflow">
+          <div class="hflow-node accent-amber"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><b>AI proposes</b><small>score / draft / signal</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="hflow-node accent-violet"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div><b>Audit log</b><small>AiDecisionLog · Art. 12</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="hflow-node accent-teal"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Human reviews</b><small>override · contest · approve</small></div>
+          <div class="hflow-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="hflow-node accent-green"><div class="hf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div><b>Decision + bias metrics</b><small>explainable outcome</small></div>
+        </div>
+        <div class="comp-grid" style="margin-top:22px;">
+          <div class="comp-item">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg></div>
+            <h3>Right to explanation</h3>
+            <p>Every candidate has a full AI decision history — reason, score, override — ready for any GDPR data-subject request.</p>
+          </div>
+          <div class="comp-item">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Human override &amp; contest</h3>
+            <p>Recruiters can override any decision with a reason, or contest it — which triggers a mandatory review.</p>
+          </div>
+          <div class="comp-item">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+            <h3>Bias monitoring</h3>
+            <p>Bias metrics across protected characteristics, tracked in the audit log — evidence for EU AI Act and AGG compliance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 COMPLIANCE ================= -->
+  <section class="section" id="compliance" aria-labelledby="compliance-title">
+    <div class="section-head">
+      <span class="section-index">08</span>
+      <div>
+        <h2 id="compliance-title">Compliance &amp; trust: the moat</h2>
+        <p>WorkOxide is the only platform where advanced AI autonomy is <strong style="color:var(--text-1);font-weight:500;">inherently compliant</strong> with European law — by design, not afterthought. US competitors cannot cheaply replicate this.</p>
+      </div>
+    </div>
+
+    <div class="comp-grid">
+      <div class="comp-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>EU AI Act · Art. 22</h3>
+        <p>Human-in-the-loop enforced in the product. AI proposes and drafts; recruiters make every decision that affects candidate opportunity.</p>
+      </div>
+      <div class="comp-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Traceability · Art. 12</h3>
+        <p>Every AI operation logged with model, prompt, result and reasoning. Full audit trail for regulators and clients.</p>
+      </div>
+      <div class="comp-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3-5.5-3-5.5 3 1-6.3L3 8.9 9 8z"/></svg></div>
+        <h3>Transparency · Art. 14</h3>
+        <p>Autonomy levels documented per agent; reasoning summaries always visible; no black-box decisions.</p>
+      </div>
+      <div class="comp-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg></div>
+        <h3>GDPR-native consent</h3>
+        <p>Agents check consent before any outreach. Expired consent becomes a refresh task; no consent becomes a data-review flag.</p>
+      </div>
+      <div class="comp-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Multi-tenant isolation</h3>
+        <p>Every query scoped by organization. No cross-tenant data, no shared models with your candidates.</p>
+      </div>
+      <div class="comp-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+        <h3>Data minimisation</h3>
+        <p>Only necessary fields sent to the model; reports anonymised; 12-month rolling windows; right to deletion everywhere.</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:24px;">
+      <table class="tbl">
+        <caption class="visually-hidden">Competitive AI readiness comparison</caption>
+        <thead><tr><th>Platform</th><th>AI strategy</th><th>EU AI Act ready</th><th>GDPR native</th></tr></thead>
+        <tbody>
+          <tr><td><b>WorkOxide</b></td><td>Full AI suite + bias tracking</td><td style="color:var(--green);">✅ Yes</td><td style="color:var(--green);">✅ Yes</td></tr>
+          <tr><td>Loxo</td><td>AI matching + sourcing (US)</td><td>❌</td><td>❌</td></tr>
+          <tr><td>Gem</td><td>Pipeline analytics + sourcing</td><td>❌</td><td>❌</td></tr>
+          <tr><td>Ashby</td><td>Analytics + structured hiring</td><td>⚠️ Partial</td><td>❌</td></tr>
+          <tr><td>Bullhorn</td><td>Enterprise AI add-ons</td><td>⚠️ Partial</td><td>⚠️ Bolted-on</td></tr>
+          <tr><td>Vincere</td><td>Basic AI matching</td><td>❌</td><td>⚠️ Partial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p class="mono"><a href="https://workoxide.com" target="_blank" rel="noopener noreferrer">WorkOxide</a> · AI-Native Recruiting Platform · Demo Brief</p>
+  </footer>
+
+</div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Theme ---------- */
+  var root = document.documentElement;
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('wx-ai-theme'); } catch(e){}
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  var themeBtn = document.getElementById('theme-toggle');
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('wx-ai-theme', next); } catch(e){}
+  });
+
+  /* ---------- Scrollspy ---------- */
+  var links = document.querySelectorAll('.nav-links a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var sections = Object.keys(map).map(function(id){ return document.getElementById(id); });
+  function onScroll(){
+    var pos = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function(s){ if (s && s.offsetTop <= pos) current = s.id; });
+    links.forEach(function(a){
+      var on = a.getAttribute('href').slice(1) === current;
+      if (on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- Tabs ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); });
+      tab.classList.add('is-active'); tab.setAttribute('aria-selected','true');
+      var panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(function(p){ p.classList.remove('is-active'); p.hidden = true; });
+      var target = document.getElementById(tab.getAttribute('aria-controls'));
+      if (target){ target.classList.add('is-active'); target.hidden = false; }
+    });
+  });
+
+  /* ---------- Score bars animate on reveal ---------- */
+  var bars = document.querySelectorAll('.bar-fill');
+  var revealed = false;
+  function fillBars(){
+    if (revealed) return;
+    var rect = document.getElementById('score-bars').getBoundingClientRect();
+    if (rect.top < window.innerHeight - 40){
+      revealed = true;
+      bars.forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+      window.removeEventListener('scroll', fillBars);
+    }
+  }
+  window.addEventListener('scroll', fillBars, { passive:true });
+  fillBars();
+
+  /* ---------- Seasonal bars stagger on reveal ---------- */
+  var season = document.getElementById('season');
+  var timers = [];
+  var seasonDone = false;
+  function animSeason(){
+    if (seasonDone || !season) return;
+    var rect = season.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 40){
+      seasonDone = true;
+      var cols = season.querySelectorAll('.s-col');
+      cols.forEach(function(c, i){
+        var bar = c.querySelector('.s-bar');
+        var h = bar.style.getPropertyValue('--h');
+        bar.style.height = '0%';
+        timers.push(setTimeout(function(){ bar.style.height = h; }, i * 60));
+      });
+      window.removeEventListener('scroll', animSeason);
+    }
+  }
+  window.addEventListener('scroll', animSeason, { passive:true });
+  animSeason();
+})();
+</script>
+</body>
+</html>
