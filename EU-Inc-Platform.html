@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EU Inc Platform – Federated Company Registration</title>
+<meta name="claude:search" content="Interactive concept for a federated SaaS platform that registers an EU Inc company in any EU country within 48 hours while each national registry keeps its own data and control. Switch between founder, national registrar and EU operator views, pick a country and run the registration simulation. Also called a 28th regime onboarding portal or federated business register.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#12203a;--mut:#5b6784;--line:#dde2ee;--blue:#1d4fd8;--blue2:#e8eefc;--gold:#f2b705;--green:#13875b;--green2:#e3f5ec;--box-sizing:border-box;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#151e33;--ink:#e8edf8;--mut:#93a0bf;--line:#26324e;--blue:#7ea2ff;--blue2:#1b2a50;--green:#47d19a;--green2:#12332a}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#151e33;--ink:#e8edf8;--mut:#93a0bf;--line:#26324e;--blue:#7ea2ff;--blue2:#1b2a50;--green:#47d19a;--green2:#12332a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px}
+header.hero{background:linear-gradient(135deg,#0b2a7a,#1d4fd8);color:#fff;border-radius:18px;padding:34px 28px;position:relative;overflow:hidden}
+.hero h1{margin:6px 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.15}
+.hero p{max-width:640px;opacity:.92;margin:0 0 16px}
+.stars{position:absolute;right:-20px;top:-20px;width:200px;height:200px;border-radius:50%;border:2px dashed rgba(242,183,5,.7);opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:4px 12px;font-size:13px}
+h2{font-size:22px;margin:38px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--blue2);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+select,.run{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.run{background:var(--gold);color:#1a1400;border:0;font-weight:600;cursor:pointer}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .5s}
+.clock{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.step{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 8px;text-align:left;cursor:pointer;font:inherit;font-size:13px;transition:.2s}
+.step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue2);color:var(--blue);margin-bottom:6px;font-size:13px}
+.step small{display:block;color:var(--mut);font-size:11px}
+.step.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue2)}
+.step.done b{background:var(--green);color:#fff}
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.panel h3{margin:0 0 6px;font-size:18px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--blue2);color:var(--blue);margin-right:6px}
+.tag.g{background:var(--green2);color:var(--green)}
+.data{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:14px}
+.data div{margin:4px 0}
+.data code{font-size:12.5px;color:var(--blue)}
+.layers{display:grid;gap:10px}
+.layer{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--card)}
+.layer.eu{border-left:6px solid var(--blue)}
+.layer.nat{border-left:6px solid var(--green)}
+.layer h4{margin:0 0 4px}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.node{background:var(--green2);border-radius:10px;padding:10px;font-size:13px}
+.node b{display:block;color:var(--green)}
+.arrow{text-align:center;color:var(--mut);font-size:13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.note{font-size:13px;color:var(--mut);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.kv div{background:var(--bg);border-radius:10px;padding:10px;font-size:14px}.kv small{display:block;color:var(--mut);font-size:12px}
+.st{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--blue2);color:var(--blue);white-space:nowrap}.st.ok{background:var(--green2);color:var(--green)}.st.warn{background:#fdecc8;color:#7a5200}.st.bad{background:#fbdada;color:#9b1c1c}
+.mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer;margin-right:4px}.mini:hover{border-color:var(--blue)}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:p}.phase{position:relative;padding-top:42px}.phase:before{counter-increment:p;content:counter(p);position:absolute;top:12px;left:16px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}.phase h4{margin:0 0 4px}.phase small{color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}.panel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="stars"></div>
+<span class="chip">Concept framework · Federated SaaS</span>
+<h1>One EU front door.<br>27 sovereign registries behind it.</h1>
+<p>A platform where founders register an EU Inc company in any member state within 48 hours, while each national authority keeps its data, keys and decision rights on EU soil.</p>
+<div class="chips"><span class="chip">⏱ ≤ 48 hours</span><span class="chip">€ &lt; 100 fee</span><span class="chip">🔐 Data stays in-country</span><span class="chip">🇪🇺 EU-hosted only</span></div>
+</header>
+
+<h2>1 · Run a registration</h2>
+<p class="sub">Choose a viewpoint and a country, then click a step or run the simulation.</p>
+<div class="card">
+<div class="ctrl">
+<div class="seg" id="roles" role="group" aria-label="Viewpoint">
+<button aria-pressed="true" data-r="f">Founder</button><button aria-pressed="false" data-r="n">National registrar</button><button aria-pressed="false" data-r="e">EU operator</button>
+</div>
+<select id="country" aria-label="Country of registered office"></select>
+<button class="run" id="run">▶ Run simulation</button>
+</div>
+<div class="clock"><span id="clk">Elapsed: 0 h</span><span>Target: 48 h</span></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="steps" id="steps"></div>
+<div class="panel">
+<div><h3 id="pt"></h3><div id="pm" style="margin-bottom:8px"></div><p id="pd" style="margin:0"></p></div>
+<div class="data" id="pdata"></div>
+</div>
+</div>
+
+<h2>2 · Architecture: federated, not centralised</h2>
+<p class="sub">The EU layer orchestrates; national nodes decide and store.</p>
+<div class="layers">
+<div class="layer eu"><h4>🇪🇺 EU orchestration layer <span class="tag">stateless-first</span></h4>
+Single intake portal and API · identity broker (eIDAS / EU Business Wallet) · workflow engine · multilingual forms · EU model articles · routing index (hashes and status only) · interoperability with BRIS and EU Company Certificate issuance.</div>
+<div class="arrow">▼ end-to-end encrypted to the target country's public key · mutual TLS · signed events ▼</div>
+<div class="layer nat"><h4>🏛 National nodes (one tenant per member state) <span class="tag g">sovereign</span></h4>
+Each node runs in that country's chosen EU data centre, with its own database, HSM-held keys, policy pack, registrar work queue, audit log and adapters to tax, social security and commercial register.
+<div class="nodes">
+<div class="node"><b>Policy pack</b>Country rules: notary, name checks, extra documents.</div>
+<div class="node"><b>Registrar queue</b>Approve, reject or request info, with SLA clock.</div>
+<div class="node"><b>Company register</b>Authoritative record stays here.</div>
+<div class="node"><b>Authority adapters</b>Tax ID, social security, statistics.</div>
+</div></div>
+</div>
+
+<h2>3 · Who controls what</h2>
+<p class="sub">The matrix that answers the national-control concern.</p>
+<div class="card tablewrap"><table>
+<tr><th>Capability</th><th>EU layer</th><th>National node</th></tr>
+<tr><td>Company record and documents</td><td>Never stored; routing hash only</td><td><b>Owns</b> storage, retention, access</td></tr>
+<tr><td>Encryption keys</td><td>No access</td><td><b>Owns</b> keys in national HSM</td></tr>
+<tr><td>Approval decision</td><td>Enforces 48 h timer and alerts</td><td><b>Decides</b>; can pause for info</td></tr>
+<tr><td>Country-specific rules</td><td>Provides schema and engine</td><td><b>Configures</b> policy pack</td></tr>
+<tr><td>Fraud and sanctions checks</td><td>Shared signal feed (opt-in)</td><td>Runs own checks, own lists</td></tr>
+<tr><td>Audit trail</td><td>Platform health logs only</td><td>Full immutable case log, exportable</td></tr>
+<tr><td>Exit / switch vendor</td><td>Open APIs, portable schema</td><td>Full export and self-hosting right</td></tr>
+</table></div>
+
+<h2>4 · Platform principles</h2>
+<div class="grid3">
+<div class="card"><b>🔒 Sovereign by design</b><br><span class="sub">EU-only hosting, per-country tenancy, no cross-border data pull without a legal basis.</span></div>
+<div class="card"><b>🧩 Once-only</b><br><span class="sub">Founders enter data once; authorities receive it through adapters.</span></div>
+<div class="card"><b>🔁 Handover-ready</b><br><span class="sub">Open standards and documented ops, so EU bodies can run it after delivery.</span></div>
+</div>
+
+<h2>5 · Country policy packs</h2>
+<p class="sub">Each authority configures its own rules without changing platform code. Values below are illustrative examples, to be defined by each authority.</p>
+<div class="card"><div class="tabs" id="ptabs"></div><div class="kv" id="pk"></div></div>
+
+<h2>6 · National registrar dashboard</h2>
+<p class="sub">What a national officer sees in their own node. Try the actions.</p>
+<div class="card"><div class="kv" id="kpi" style="margin-bottom:14px"></div><div class="tablewrap"><table><thead><tr><th>Case</th><th>Company</th><th>Auto-checks</th><th>SLA left</th><th>Status</th><th>Action</th></tr></thead><tbody id="q"></tbody></table></div></div>
+
+<h2>7 · Security and compliance mapping</h2>
+<p class="sub">How the design lines up with the main EU requirements. A formal assessment is still needed per deployment.</p>
+<div class="card tablewrap"><table>
+<tr><th>Area</th><th>Design response</th></tr>
+<tr><td>GDPR</td><td>National authority is controller of its register data; platform operator acts as processor. Data minimisation, purpose limits, subject-access export per node.</td></tr>
+<tr><td>eIDAS 2 and EU Business Wallet</td><td>Identity and signatures via wallet and qualified trust services. Platform stores no credentials.</td></tr>
+<tr><td>NIS2 and cyber resilience</td><td>Per-tenant isolation, HSM keys, zero-trust access, incident reporting hooks, tested backups inside the EU.</td></tr>
+<tr><td>Data sovereignty</td><td>EU-only hosting and operators, no non-EU control of keys or admin access. Alignment with EU cloud certification schemes.</td></tr>
+<tr><td>Once-only and BRIS interoperability</td><td>Standard APIs and event schemas to exchange company data between registers.</td></tr>
+<tr><td>Accessibility and languages</td><td>EN 301 549 accessible UI, all 24 official EU languages.</td></tr>
+<tr><td>Auditability</td><td>Append-only signed audit logs, exportable to national auditors, no vendor back door.</td></tr>
+</table></div>
+
+<h2>8 · Delivery and handover to the EU</h2>
+<p class="sub">From your build to EU-operated service.</p>
+<div class="phases">
+<div class="card phase"><h4>Build core</h4><small>EU layer, reference national node, open API, test suite. Security review.</small></div>
+<div class="card phase"><h4>Pilot</h4><small>2 or 3 volunteer member states in sandbox. Tune policy packs and SLA timers.</small></div>
+<div class="card phase"><h4>Rollout</h4><small>Onboard states in waves. Each picks managed hosting or self-hosting.</small></div>
+<div class="card phase"><h4>Handover</h4><small>Source escrow or licence, runbooks, training, then support tier only.</small></div>
+</div>
+<div class="card tablewrap" style="margin-top:12px"><table>
+<tr><th>Responsibility</th><th>You (vendor)</th><th>EU operator</th><th>Member state</th></tr>
+<tr><td>Core platform releases</td><td>Builds, supports</td><td>Approves, deploys</td><td>Tests</td></tr>
+<tr><td>Policy packs</td><td>Tooling</td><td>Standards</td><td><b>Owns</b></td></tr>
+<tr><td>Hosting and uptime</td><td>Runbooks</td><td>Runs shared layer</td><td>Runs own node</td></tr>
+<tr><td>Security incidents</td><td>Patches</td><td>Coordinates</td><td>Handles locally</td></tr>
+<tr><td>Governance</td><td>Advisory</td><td>Chairs board</td><td>Votes</td></tr>
+</table></div>
+
+<p class="note">Context: the European Commission proposed EU Inc on 18 March 2026 (procedure 2026/0074(COD)), with registration in under 48 hours, under €100 and no minimum capital, and asked Parliament and Council to agree by end of 2026. Details such as the final roles of member states may change in negotiation. This page is an illustrative concept, not legal advice or official design.</p>
+</div>
+
+<script>
+const C=["Austria","Belgium","Bulgaria","Croatia","Cyprus","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden"];
+const S=[
+{t:"Identify",h:0,title:"Verify the founder",loc:"Founder's wallet",
+ f:"Sign in with your EU Business Wallet or national eID. No paper, no notary visit.",
+ r:"Identity is confirmed upstream; you receive a verified identity assertion, not raw documents.",
+ e:"Identity broker validates the eIDAS assertion and issues a short-lived session token.",
+ d:["Stored: <code>nothing persisted</code>","Passed on: <code>verified identity claims</code>"]},
+{t:"Describe",h:1,title:"Choose country and describe the company",loc:"Browser → EU layer",
+ f:"Pick {c}, name, shareholders and share structure. Forms load {c}'s own rules automatically.",
+ r:"Your policy pack defines mandatory fields, name rules and any extra documents.",
+ e:"Form engine renders the schema plus the country policy pack. Draft is held client-side.",
+ d:["Template: <code>EU model articles v1</code>","Rules from: <code>{c} policy pack</code>"]},
+{t:"Submit once",h:2,title:"Submit once, encrypted to the country",loc:"EU layer → {c} node",
+ f:"One submission and one fee payment (under €100). Your data goes only to {c}.",
+ r:"The full application arrives encrypted with your key. Only your HSM can open it.",
+ e:"Router stores a hash and status. Payload is forwarded and then purged from transit.",
+ d:["EU layer keeps: <code>case ID + SHA-256 hash</code>","{c} node stores: <code>full application</code>"]},
+{t:"National checks",h:24,title:"Automated checks, then registrar review",loc:"{c} node",
+ f:"Track status live. If something is missing, {c}'s registrar asks you directly.",
+ r:"Auto-checks (name, UBO, sanctions, AML) clear most cases. Exceptions land in your queue with an SLA timer.",
+ e:"Monitors the 48 h clock and escalates to the national lead before breach. No access to case content.",
+ d:["Decision owner: <code>{c} registrar</code>","Audit log: <code>immutable, national</code>"]},
+{t:"Register",h:40,title:"Entry in the national register and certificate",loc:"{c} node → EU layer",
+ f:"Your company exists. You receive an EU Company Certificate and a digital power of attorney option.",
+ r:"Company is entered in your register. Certificate is signed with your national seal.",
+ e:"Certificate is published to the EU interoperability index, which holds metadata only.",
+ d:["Record of truth: <code>{c} business register</code>","Shared: <code>EUID, status, legal form</code>"]},
+{t:"Notify",h:48,title:"Authorities are notified automatically",loc:"{c} adapters",
+ f:"Tax registration and other authority notifications start without you refiling anything.",
+ r:"Adapters push data to tax, social security and statistics under your own rules.",
+ e:"Provides adapter SDK and monitoring. Delivery runs inside the national node.",
+ d:["Flow: <code>once-only, node → authority</code>","Cross-border: <code>only on legal basis</code>"]}
+];
+const $=id=>document.getElementById(id);
+let role="f",cur=0,timer=null;
+C.forEach(c=>{const o=document.createElement("option");o.textContent=c;$("country").appendChild(o)});
+$("country").value="Germany";
+const sb=$("steps");
+S.forEach((s,i)=>{const b=document.createElement("button");b.className="step";b.innerHTML=`<b>${i+1}</b>${s.t}<small>${s.h===0?"0 h":"~"+s.h+" h"}</small>`;b.onclick=()=>{stop();go(i)};sb.appendChild(b)});
+function go(i){cur=i;const c=$("country").value,s=S[i],R=x=>x.replace(/\{c\}/g,c);
+[...sb.children].forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("done",j<i)});
+$("pt").textContent=R(s.title);
+$("pm").innerHTML=`<span class="tag">${R(s.loc)}</span>`;
+$("pd").textContent=R(s[role]);
+$("pdata").innerHTML="<b>Data footprint</b>"+s.d.map(x=>"<div>"+R(x)+"</div>").join("");
+$("clk").textContent="Elapsed: ~"+s.h+" h";
+$("prog").style.width=(s.h/48*100)+"%"}
+function stop(){clearInterval(timer);timer=null;$("run").textContent="▶ Run simulation"}
+$("run").onclick=()=>{if(timer){stop();return}$("run").textContent="⏸ Pause";if(cur>=S.length-1)cur=-1;timer=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1)},1600);go(cur+1)};
+$("country").onchange=()=>go(cur);
+document.querySelectorAll("#roles button").forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll("#roles button").forEach(x=>x.setAttribute("aria-pressed",x===b));go(cur)});
+go(0);
+const PK={Estonia:{n:"Latin letters, must differ from existing names",x:"Beneficial owner statement",rv:"Automated, human on exceptions",sla:"12 h",h:"State data centre, Tallinn region",i:"e-signature accepted, no notary"},Germany:{n:"Legal-form suffix checked, trade-name conflict scan",x:"Signed articles, shareholder list",rv:"Registrar officer reviews every case",sla:"36 h",h:"Federal cloud, EU region",i:"Remote wallet signing replaces in-person notarisation"},France:{n:"Trademark database cross-check",x:"Beneficial owner filing, director ID",rv:"Automated, registry review on flags",sla:"24 h",h:"Sovereign cloud, Paris",i:"Wallet identity plus director declaration"},Ireland:{n:"Name approval against register",x:"Director declaration, address proof",rv:"Automated, officer on exceptions",sla:"24 h",h:"EU region, Dublin",i:"Digital declaration of compliance"}};
+function pk(c){document.querySelectorAll("#ptabs button").forEach(b=>b.classList.toggle("on",b.textContent===c));const d=PK[c];$("pk").innerHTML=[["Name rules",d.n],["Extra documents",d.x],["Review mode",d.rv],["National SLA",d.sla+" of the 48 h"],["Hosting",d.h],["Identity step",d.i]].map(a=>`<div><small>${a[0]}</small>${a[1]}</div>`).join("")}
+Object.keys(PK).forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>pk(c);$("ptabs").appendChild(b)});pk("Estonia");
+const Q=[["EU-0412","Nordlicht Robotics","Clear",5,"New"],["EU-0413","Sole Verde Energia","1 flag: name",19,"New"],["EU-0414","Kestrel Health","Clear",31,"New"],["EU-0415","Lumen Pay","Sanctions hit",9,"New"]];
+function rq(){$("q").innerHTML=Q.map((r,i)=>{const cl=r[4]==="Approved"?"ok":r[4]==="Rejected"?"bad":r[4]==="Info requested"?"warn":"";const done=r[4]!=="New";return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${done?"-":r[3]+" h"}</td><td><span class="st ${cl}">${r[4]}</span></td><td>${done?"":`<button class="mini" onclick="ac(${i},'Approved')">Approve</button><button class="mini" onclick="ac(${i},'Info requested')">Ask info</button><button class="mini" onclick="ac(${i},'Rejected')">Reject</button>`}</td></tr>`}).join("");const n=s=>Q.filter(r=>r[4]===s).length;$("kpi").innerHTML=`<div><small>Open cases</small>${n("New")}</div><div><small>Approved today</small>${n("Approved")}</div><div><small>Waiting on founder</small>${n("Info requested")}</div><div><small>Avg decision time</small>14 h</div>`}
+function ac(i,s){Q[i][4]=s;rq()}rq();
+</script>
+</body>
+</html>
