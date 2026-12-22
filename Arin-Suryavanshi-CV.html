@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Arin Suryavanshi, Senior Software Engineer. Selected work, how I work, career and stack.">
+<meta name="description" content="Arin Suryavanshi, Senior Software Engineer. AI-native product development on scalable Java and Spring Boot backends.">
 <meta name="color-scheme" content="light dark">
 <title>Arin Suryavanshi · Senior Software Engineer · Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,10 +204,10 @@
   <header class="hero">
     <p class="eyebrow">Portfolio · Senior Software Engineer · New Delhi, India</p>
     <h1>Arin Suryavanshi</h1>
-    <span class="role">Software engineer who makes high-traffic systems faster and keeps them running</span>
+    <span class="role">Senior Software Engineer building AI-native products, with generative AI in my daily workflow</span>
     <p class="hero-sub">
-      Eight years of Java and Spring Boot. I led a monolith-to-microservices migration that cut latency by <strong>40%</strong>,
-      built checkout and payments for <strong>1M+ users</strong>, and now help build an AI-native recruitment platform from the ground up.
+      I’m helping build an <strong>AI-native recruitment platform</strong>, from architecture to deployment, and use generative AI tools across the development lifecycle.
+      Behind that are 8+ years with Java and Spring Boot, including a migration that cut latency by <strong>40%</strong> and checkout and payments for <strong>1M+ users</strong>.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#work">See selected work <span class="arr">→</span></a>
@@ -229,9 +229,9 @@
       <table class="tbl">
         <thead><tr><th style="width:190px;">Project</th><th>What I did</th><th style="width:150px;">Outcome</th></tr></thead>
         <tbody>
+          <tr><td>AI-native recruitment platform<small>Workoxide · 2025–now</small></td><td>Building from architecture to deployment: REST APIs with clear service boundaries, CI/CD pipelines, and generative AI tools used across the lifecycle.</td><td><span class="tag t-t">in progress</span></td></tr>
           <tr><td>Monolith to microservices<small>Hutchison Drei Austria · 2023–25</small></td><td>Designed and led the move of a high-traffic monolith to distributed Spring Boot services, including API contracts, schemas, performance tuning and monitoring.</td><td><span class="tag t-a">−40% latency</span><span class="tag t-a">more scalable</span></td></tr>
           <tr><td>Checkout and payments<small>Hutchison Drei Austria · 2023–25</small></td><td>Designed and delivered the checkout and payment capabilities, and owned them through code review and production incidents.</td><td><span class="tag t-v">1M+ users</span><span class="tag t-v">better conversion</span></td></tr>
-          <tr><td>AI-native recruitment platform<small>Workoxide · 2025–now (contract)</small></td><td>Building from architecture to deployment: REST APIs with clear service boundaries, CI/CD pipelines, and generative AI tools used across the lifecycle.</td><td><span class="tag t-t">in progress</span></td></tr>
           <tr><td>Event-driven services and TDD<small>EPAM Systems · 2022–23</small></td><td>Built production microservices, introduced TDD with JUnit and Mockito, modernized legacy modules and added Kafka messaging.</td><td><span class="tag t-b">90%+ coverage</span><span class="tag t-b">+25% defects caught</span></td></tr>
           <tr><td>Product build and React frontend<small>ChartRequest · 2019–22</small></td><td>Took the product from requirements to production, added Stripe subscriptions and rebuilt the frontend in React.</td><td><span class="tag t-a">+50% mobile and interaction</span></td></tr>
         </tbody>
@@ -243,7 +243,7 @@
   <section class="sec" id="problems">
     <p class="kicker">Problems I solved</p>
     <h2>Three engineering problems worth talking about</h2>
-    <p class="lead">&nbsp;</p>
+    <p class="lead">Scale, resilience and quality, with what I did about each.</p>
     <div class="cards">
       <div class="card">
         <span class="lbl">Scale</span>
@@ -254,7 +254,7 @@
       <div class="card">
         <span class="lbl">Resilience</span>
         <h3>Services too tightly coupled</h3>
-        <p>Direct calls between services made failures spread.</p>
+        <p>Services needed to be less dependent on each other.</p>
         <p class="ans">I added Apache Kafka producers and consumers with topic partitioning, so services depend on events instead of each other.</p>
       </div>
       <div class="card">
@@ -269,11 +269,11 @@
   <section class="sec" id="how">
     <p class="kicker">How I work</p>
     <h2>Three habits that show up in every role</h2>
-    <p class="lead">&nbsp;</p>
+    <p class="lead">Ownership, testing and clear communication.</p>
     <div class="bring">
       <div class="bring-item"><span class="bring-idx">01</span><div><h4>I own what I build</h4><span class="ctx">Hutchison Drei Austria</span><p>From system design and schemas to <strong>monitoring and production incidents</strong>, I stay accountable for a service after release.</p></div></div>
       <div class="bring-item"><span class="bring-idx">02</span><div><h4>I test first</h4><span class="ctx">EPAM Systems</span><p>TDD with JUnit and Mockito and <strong>90%+ coverage</strong> catch problems while they are still cheap to fix.</p></div></div>
-      <div class="bring-item"><span class="bring-idx">03</span><div><h4>I explain trade-offs</h4><span class="ctx">Stakeholders and Product</span><p>I turn business requirements into technical specs, which <strong>sped up development cycles by 20%</strong>, and advise on options in plain terms.</p></div></div>
+      <div class="bring-item"><span class="bring-idx">03</span><div><h4>I explain trade-offs</h4><span class="ctx">Stakeholders and Product</span><p>I turn business requirements into technical specs, which <strong>sped up development cycles by 20%</strong>, and advise on options in plain terms. I’ve also <strong>mentored junior developers</strong> on design patterns and code quality.</p></div></div>
     </div>
   </section>
 
@@ -293,14 +293,15 @@
   <section class="sec" id="stack">
     <p class="kicker">Stack</p>
     <h2>Tools I use</h2>
-    <p class="lead">&nbsp;</p>
+    <p class="lead">Grouped by where they fit in the work.</p>
     <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th style="width:170px;">Area</th><th>Tools</th></tr></thead>
         <tbody>
+          <tr><td>AI-assisted engineering</td><td><span class="tag t-t">Generative AI tools across the development lifecycle</span></td></tr>
           <tr><td>Languages</td><td><span class="tag t-a">Java 8+</span><span class="tag t-a">JavaScript</span><span class="tag t-a">TypeScript</span><span class="tag t-a">SQL</span></td></tr>
           <tr><td>Frameworks</td><td><span class="tag t-v">Spring Boot</span><span class="tag t-v">Spring Security</span><span class="tag t-v">Spring Cloud</span><span class="tag t-v">Hibernate / JPA</span><span class="tag t-v">React</span></td></tr>
-          <tr><td>Architecture</td><td><span class="tag t-t">Microservices</span><span class="tag t-t">Distributed systems</span><span class="tag t-t">Event-driven</span><span class="tag t-t">REST</span><span class="tag t-t">GraphQL</span><span class="tag t-t">Design patterns</span></td></tr>
+          <tr><td>Architecture</td><td><span class="tag t-t">Microservices</span><span class="tag t-t">Distributed systems</span><span class="tag t-t">Event-driven</span><span class="tag t-t">REST</span><span class="tag t-t">GraphQL</span><span class="tag t-t">SOLID</span><span class="tag t-t">Design patterns</span></td></tr>
           <tr><td>Data and messaging</td><td><span class="tag t-b">Kafka</span><span class="tag t-b">Redis</span><span class="tag t-b">PostgreSQL</span><span class="tag t-b">Oracle</span></td></tr>
           <tr><td>Cloud and delivery</td><td><span class="tag t-a">AWS (EC2, S3, RDS, SQS)</span><span class="tag t-a">Docker</span><span class="tag t-a">Kubernetes</span><span class="tag t-a">CI/CD</span><span class="tag t-a">Maven</span><span class="tag t-a">Git</span><span class="tag t-a">Bamboo</span></td></tr>
           <tr><td>Quality</td><td><span class="tag t-v">JUnit 5</span><span class="tag t-v">Mockito</span><span class="tag t-v">TDD</span><span class="tag t-v">Grafana</span><span class="tag t-v">Agile / Scrum</span></td></tr>
