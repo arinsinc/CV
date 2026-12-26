@@ -5,9 +5,9 @@
 <meta name="claude:search" content="Market sizing report on AI-native recruitment software (ATS and CRM) for staffing and recruiting agencies in Germany, Austria and Switzerland. It shows TAM, SAM, scenario forecasts with adjustable assumptions, charts, competitors and sources.">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5ff;--card:#fff;--ink:#1e1246;--mute:#5f5784;--line:#e3ddf7;--a:#7c3aed;--b:#ea6a0c;--c:#0891b2;--r:#e11d74;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media not all{:root:not([data-theme=light]){color-scheme:dark;--bg:#0f0a24;--card:#1a1238;--ink:#f1edff;--mute:#b3aad9;--line:#362a66;--a:#a78bfa;--b:#fb923c;--c:#22d3ee;--r:#fb6fae}}
-:root[data-theme=unused]{color-scheme:dark;--bg:#0f0a24;--card:#1a1238;--ink:#f1edff;--mute:#b3aad9;--line:#362a66;--a:#a78bfa;--b:#fb923c;--c:#22d3ee;--r:#fb6fae}
+:root{color-scheme:light;--bg:#f8fafc;--card:#fff;--ink:#0e414b;--mute:#475569;--line:#d1e5e7;--a:#00898f;--b:#12515e;--c:#0284c7;--r:#059669;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media not all{:root:not([data-theme=light]){color-scheme:dark;--bg:#041013;--card:#072025;--ink:#e6feff;--mute:#a3cbcf;--line:#12515e;--a:#33f1ff;--b:#75b1b7;--c:#7dd3fc;--r:#5eead4}}
+:root[data-theme=unused]{color-scheme:dark;--bg:#041013;--card:#072025;--ink:#e6feff;--mute:#a3cbcf;--line:#12515e;--a:#33f1ff;--b:#75b1b7;--c:#7dd3fc;--r:#5eead4}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
 main{max-width:920px;margin:auto;padding:28px 18px}
 h1,h2,.n{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.15}
@@ -30,25 +30,25 @@ button[aria-pressed=true],nav a.on{background:var(--ink);color:var(--bg)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 input{height:32px}#read{min-height:3.2em;margin:8px 0 0;font-family:"Familjen Grotesk",system-ui}
 details{margin:12px 0}summary{cursor:pointer;font-weight:600;padding:8px 0}
-.box,#kpi>div{border-radius:14px}#line{position:relative}#tip{position:absolute;top:8px;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:14px/1.6 system-ui;box-shadow:0 4px 16px #0002;white-space:nowrap}
+.box,#kpi>div{border-radius:14px}#line{position:relative}#tip{position:absolute;top:8px;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:14px/1.6 system-ui;box-shadow:0 8px 24px rgba(18,81,94,.18);white-space:nowrap}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .row{display:grid;grid-template-columns:120px 1fr 72px;gap:10px;align-items:center;font:14px system-ui;margin:12px 0}.track{background:var(--line);border-radius:6px;height:16px}.fill{height:100%;border-radius:6px;transition:width .25s}
 td.sel{background:color-mix(in srgb,var(--a) 14%,transparent)}#reg{margin-top:20px}
 #kpi>div.at,#austria .n{border-color:var(--r);color:inherit}#austria .n{color:var(--r)}
-:root{--ga:linear-gradient(120deg,#5b21b6,#a21caf);--gc:linear-gradient(120deg,#0e7490,#1d4ed8);--gr:linear-gradient(120deg,#be123c,#a21caf);--gb:linear-gradient(120deg,#b45309,#be185d)}
-body{background:linear-gradient(160deg,#eef6ff 0%,#f5f0ff 35%,#fff0f7 70%,#fff6ec 100%) fixed,#f7f5ff}
+:root{--ga:linear-gradient(120deg,#00e5ed,#00b7be);--gc:linear-gradient(120deg,#38bdf8,#0284c7);--gr:linear-gradient(120deg,#34d399,#059669);--gb:linear-gradient(120deg,#47979f,#12515e)}
+body{background:linear-gradient(160deg,#e6feff 0%,#fff 35%,#f8fafc 68%,#e8f2f3 100%) fixed,#f8fafc}
 nav{background:#ffffffd9}
-header{background:linear-gradient(120deg,#dbeafe,#ede9fe 45%,#fce7f3 75%,#ffedd5);color:#1e1246;border-radius:22px;padding:30px 26px 14px}
-h2{border:0;padding:0}h2::after{content:"";display:block;width:72px;height:5px;border-radius:9px;margin-top:8px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316)}
-#kpi>div{border:1px solid var(--line);box-shadow:0 10px 24px #6d28d914}#kpi small{color:var(--ink)}
-.box{box-shadow:0 10px 30px #6d28d914}
-button[aria-pressed=true],nav a.on{background:var(--ga);color:#fff;border-color:transparent}
+header{background:radial-gradient(circle at 88% 12%,rgba(153,251,255,.55),transparent 42%),radial-gradient(circle at 6% 92%,rgba(209,229,231,.65),transparent 45%),linear-gradient(120deg,#e6feff,#fff 45%,#e8f2f3);color:#0e414b;border:1px solid var(--line);box-shadow:0 18px 44px -26px rgba(18,81,94,.45);border-radius:22px;padding:30px 26px 14px}
+h2{border:0;padding:0}h2::after{content:"";display:block;width:72px;height:5px;border-radius:9px;margin-top:8px;background:linear-gradient(90deg,#00e5ed,#00b7be,#12515e)}
+#kpi>div{border:1px solid var(--line);box-shadow:0 12px 28px rgba(18,81,94,.12)}#kpi small{color:var(--ink)}
+.box{box-shadow:0 12px 30px rgba(18,81,94,.10)}
+button[aria-pressed=true],nav a.on{background:var(--ga);color:#0b3138;border-color:transparent}
 .track{background:color-mix(in srgb,var(--a) 12%,transparent)}
 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#06b6d4,#8b5cf6,#ec4899)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:5px solid #7c3aed}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#66f9ff,#00e5ed,#00898f)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:5px solid #00898f}
 th{background:color-mix(in srgb,var(--a) 10%,var(--card))}
-</style></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><linearGradient id="sa" x2="1" y2="1"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#d946ef"/></linearGradient><linearGradient id="sb" x2="1" y2="1"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#f43f5e"/></linearGradient><linearGradient id="sc" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#3b82f6"/></linearGradient><linearGradient id="sr" x2="1" y2="1"><stop stop-color="#f43f5e"/><stop offset="1" stop-color="#d946ef"/></linearGradient><linearGradient id="ln" gradientUnits="userSpaceOnUse" x1="50" x2="700"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#ec4899"/></linearGradient><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg><nav aria-label="Sections"><a href="#top">Summary</a><a href="#austria">Austria</a><a href="#forecast">Forecast</a><a href="#layers-s">Market size</a><a href="#comp">Competitors</a><a href="#entry">Entry plan</a><a href="#data">Sources</a></nav><main id="top">
+</style></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><linearGradient id="sa" x2="1" y2="1"><stop stop-color="#00898f"/><stop offset="1" stop-color="#33f1ff"/></linearGradient><linearGradient id="sb" x2="1" y2="1"><stop stop-color="#12515e"/><stop offset="1" stop-color="#75b1b7"/></linearGradient><linearGradient id="sc" x2="1" y2="1"><stop stop-color="#0284c7"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient><linearGradient id="sr" x2="1" y2="1"><stop stop-color="#059669"/><stop offset="1" stop-color="#5eead4"/></linearGradient><linearGradient id="ln" gradientUnits="userSpaceOnUse" x1="50" x2="700"><stop stop-color="#00e5ed"/><stop offset="1" stop-color="#12515e"/></linearGradient><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00b7be"/><stop offset="1" stop-color="#ccfdff"/></linearGradient></defs></svg><nav aria-label="Sections"><a href="#top">Summary</a><a href="#austria">Austria</a><a href="#forecast">Forecast</a><a href="#layers-s">Market size</a><a href="#comp">Competitors</a><a href="#entry">Entry plan</a><a href="#data">Sources</a></nav><main id="top">
 <header><h1>AI-native recruitment software for agencies in DACH</h1>
 <p>Germany, Austria and Switzerland, with a European extrapolation. As of December 2026. “AI-native” means an agency’s core ATS/CRM built around AI, not an AI add-on or an employer-side hiring tool.</p>
 </header><div class="bar" id="reg" role="group" aria-label="Country"></div><div class="g" id="kpi"></div>
@@ -109,7 +109,7 @@ th{background:color-mix(in srgb,var(--a) 10%,var(--card))}
 const $=i=>document.getElementById(i),m=x=>'€'+(x/1e6).toFixed(x<1e7?2:1)+'m';
 const R={DACH:[73,'a'],Germany:[55,'c'],Austria:[6,'r'],Switzerland:[12,'b']},Y=[2026,2027,2028,2029,2030,2031];
 let reg='DACH',yr=5,sc;
-function rows(id,d,u){const M=Math.max(...d.map(x=>x[1]));$(id).innerHTML=d.map(x=>`<div class="row"><span>${x[0]}</span><div class="track"><div class="fill" style="width:${x[1]/M*100}%;background:linear-gradient(90deg,${{a:"#7c3aed,#d946ef",b:"#f59e0b,#f43f5e",c:"#06b6d4,#3b82f6",r:"#f43f5e,#d946ef"}[x[2]]})"></div></div><b>${u(x[1])}</b></div>`).join('')}
+function rows(id,d,u){const M=Math.max(...d.map(x=>x[1]));$(id).innerHTML=d.map(x=>`<div class="row"><span>${x[0]}</span><div class="track"><div class="fill" style="width:${x[1]/M*100}%;background:linear-gradient(90deg,${{a:"#00898f,#33f1ff",b:"#12515e,#75b1b7",c:"#0284c7,#7dd3fc",r:"#059669,#5eead4"}[x[2]]})"></div></div><b>${u(x[1])}</b></div>`).join('')}
 function calc(seats,p,e){const path=[0,.16,.34,.55,.79,1];return [['High',e*1.5,'c'],['Base',e,'a'],['Low',e*14/24,'b']].map(([n,end,c])=>({n,c,v:path.map((f,i)=>seats*1.005**i*p*1.02**i*(5+(end-5)*f)/100)}))}
 const x=i=>50+i*130;
 function draw(){
